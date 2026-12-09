@@ -1,0 +1,17 @@
+{
+  "name": "Calico Tally",
+  "short_name": "Calico Tally",
+  "description": "Calico cat personal expense and income tracker",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFDF9",
+  "theme_color": "#FFFDF9",
+  "icons": [
+    {
+      "src": "./cat-coin.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
