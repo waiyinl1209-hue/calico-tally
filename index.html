@@ -92,7 +92,6 @@
       display: none !important;
     }
 
-    /* Header */
     .top-bar {
       display: flex;
       align-items: center;
@@ -123,6 +122,17 @@
       box-shadow: 0 3px 10px rgba(74, 53, 37, 0.04);
     }
 
+    .mini-icon-btn {
+      border: 1.5px solid var(--border);
+      background: var(--subcard);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .pill-btn {
       border: 1.5px solid var(--border);
       background: var(--card);
@@ -149,14 +159,15 @@
     }
 
     .header-cat {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       border-radius: 18px;
-      object-fit: contain;
+      object-fit: cover;
+      background: var(--subcard);
+      border: 1.5px solid var(--border);
       cursor: pointer;
     }
 
-    /* Cute Cards */
     .cute-card {
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -189,7 +200,6 @@
       border-radius: 999px;
     }
 
-    /* Segmented Toggle */
     .segment-wrap {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -223,7 +233,6 @@
       border: 1.5px solid var(--text);
     }
 
-    /* Pastel Tag Pills */
     .tag-cloud {
       display: flex;
       flex-wrap: wrap;
@@ -257,7 +266,6 @@
       padding: 0 2px;
     }
 
-    /* Sub-box inside card */
     .sub-box {
       background: var(--subcard);
       border-radius: 22px;
@@ -384,7 +392,6 @@
       cursor: pointer;
     }
 
-    /* Balance & Home View */
     .balance-hero {
       display: flex;
       align-items: center;
@@ -512,6 +519,104 @@
       margin-top: 10px;
     }
 
+    /* Mini Calendar Drawer inside Log Card */
+    .cal-box {
+      background: var(--subcard);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .cal-dow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+
+    .cal-day {
+      border: 1px solid transparent;
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 2px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .cal-day.has-tx::after {
+      content: "•";
+      display: block;
+      line-height: 0.6;
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+
+    .cal-day.active {
+      border-color: var(--text);
+      background: var(--peach);
+    }
+
+    .cal-day-records {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+    }
+
+    /* Report & Pie Chart */
+    .report-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pie-box {
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+
+    .breakdown-list {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+    }
+
+    .breakdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg);
+      padding: 6px 10px;
+      border-radius: 12px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
     .toast {
       position: fixed;
       left: 50%;
@@ -544,11 +649,11 @@
           <img id="homeCatIcon" class="header-cat" src="cat-coin.png" alt="Calico Cat" />
           <div>
             <h1 class="page-title">Calico Tally</h1>
-            <p id="homeSubtitle" class="page-subtitle">Make every coin count.</p>
+            <p id="homeSubtitle" class="page-subtitle">三花貓陪你記下每一筆</p>
           </div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
-          <button id="langToggleBtn" class="pill-btn" type="button">繁中</button>
+          <button id="langToggleBtn" class="pill-btn" type="button">EN</button>
           <button id="openSettingsBtn" class="circle-btn" type="button" aria-label="Settings">⚙️</button>
         </div>
       </div>
@@ -557,18 +662,18 @@
       <section class="cute-card">
         <div class="balance-hero">
           <div>
-            <div id="lblBalance" style="font-size:0.85rem;color:var(--muted);font-weight:700;">Current Balance</div>
+            <div id="lblBalance" style="font-size:0.85rem;color:var(--muted);font-weight:700;">目前結餘</div>
             <div id="balanceDisplay" class="balance-value">$0</div>
           </div>
           <img id="mascotImg" class="mascot-big" src="cat-happy.png" alt="Cat Mascot" />
         </div>
         <div class="mini-stats">
           <div class="mini-stat">
-            <span id="lblTotalIncome">Income</span>
+            <span id="lblTotalIncome">總收入</span>
             <strong id="incomeDisplay" style="color:var(--income);">$0</strong>
           </div>
           <div class="mini-stat">
-            <span id="lblTotalExpense">Expense</span>
+            <span id="lblTotalExpense">總支出</span>
             <strong id="expenseDisplay" style="color:var(--expense);">$0</strong>
           </div>
         </div>
@@ -577,36 +682,79 @@
       <!-- Quick Log Card -->
       <section class="cute-card">
         <div class="card-header">
-          <h2 id="lblLogRecord" class="card-title">Log a Record</h2>
+          <h2 id="lblLogRecord" class="card-title">新增記帳</h2>
+          <button id="toggleCalBtn" class="mini-icon-btn" type="button">📅 月曆</button>
+        </div>
+
+        <!-- Mini Calendar Drawer -->
+        <div id="miniCalDrawer" class="cal-box hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <button id="calPrevMonth" class="mini-icon-btn" type="button">‹</button>
+            <strong id="calMonthLabel" style="font-size:0.9rem;"></strong>
+            <button id="calNextMonth" class="mini-icon-btn" type="button">›</button>
+          </div>
+          <div id="calGrid" class="cal-grid"></div>
+          <div id="calDayRecords" class="cal-day-records"></div>
         </div>
 
         <div class="segment-wrap">
-          <button id="logExpenseTab" class="segment-btn active-expense" type="button">↗ Expense</button>
-          <button id="logIncomeTab" class="segment-btn" type="button">↙ Income</button>
+          <button id="logExpenseTab" class="segment-btn active-expense" type="button">↗ 支出</button>
+          <button id="logIncomeTab" class="segment-btn" type="button">↙ 收入</button>
         </div>
 
         <div id="logCategoryPills" class="tag-cloud"></div>
 
         <div class="form-2col">
-          <input id="logAmount" class="cute-input" type="number" step="0.01" min="0.01" placeholder="Amount (0.00)" />
+          <input id="logAmount" class="cute-input" type="number" step="0.01" min="0.01" placeholder="金額 (0.00)" />
           <input id="logDate" class="cute-input" type="date" />
         </div>
 
         <div style="margin-bottom:10px;">
-          <div id="lblSelectPay" style="font-size:0.8rem;color:var(--muted);font-weight:700;margin:0 0 6px 6px;">Payment Method</div>
+          <div id="lblSelectPay" style="font-size:0.8rem;color:var(--muted);font-weight:700;margin:0 0 6px 6px;">付款方式</div>
           <div id="logPaymentPills" class="tag-cloud" style="margin-bottom:0;"></div>
         </div>
 
-        <input id="logNote" class="cute-input" type="text" placeholder="Note (optional)" />
+        <input id="logNote" class="cute-input" type="text" placeholder="備註（選填）" />
 
-        <button id="saveRecordBtn" class="action-btn" type="button">Save Record</button>
+        <button id="saveRecordBtn" class="action-btn" type="button">儲存紀錄</button>
+      </section>
+
+      <!-- Monthly Report & Pie Chart Card -->
+      <section class="cute-card">
+        <div class="card-header">
+          <h2 id="lblReportTitle" class="card-title">每月收支報表</h2>
+          <input id="reportMonthInput" class="cute-select" type="month" style="width:auto;padding:6px 12px;font-size:0.82rem;" />
+        </div>
+
+        <div class="mini-stats" style="margin-bottom:14px;">
+          <div class="mini-stat">
+            <span id="lblMonthIncome">本月收入</span>
+            <strong id="monthIncomeDisplay" style="color:var(--income);">$0</strong>
+          </div>
+          <div class="mini-stat">
+            <span id="lblMonthExpense">本月支出</span>
+            <strong id="monthExpenseDisplay" style="color:var(--expense);">$0</strong>
+          </div>
+        </div>
+
+        <div class="segment-wrap" style="margin-bottom:14px;">
+          <button id="chartExpTab" class="segment-btn active-expense" type="button">支出分布</button>
+          <button id="chartIncTab" class="segment-btn" type="button">收入分布</button>
+        </div>
+
+        <div class="report-wrap">
+          <div class="pie-box">
+            <svg id="pieSvg" viewBox="0 0 120 120" width="120" height="120"></svg>
+          </div>
+          <div id="pieBreakdown" class="breakdown-list"></div>
+        </div>
       </section>
 
       <!-- Recent Records Card -->
       <section class="cute-card">
         <div class="card-header">
-          <h2 id="lblHistory" class="card-title">Recent Records</h2>
-          <span id="recordCountBadge" class="count-badge">0 records</span>
+          <h2 id="lblHistory" class="card-title">近期明細</h2>
+          <span id="recordCountBadge" class="count-badge">0 筆紀錄</span>
         </div>
         <ul id="txList" class="tx-list"></ul>
       </section>
@@ -618,90 +766,95 @@
         <div class="title-group">
           <button id="backHomeBtn" class="circle-btn" type="button" aria-label="Back">‹</button>
           <div>
-            <h1 id="lblSettingsTitle" class="page-title">Settings</h1>
-            <p id="lblSettingsSub" class="page-subtitle">Make Calico Tally yours.</p>
+            <h1 id="lblSettingsTitle" class="page-title">設定</h1>
+            <p id="lblSettingsSub" class="page-subtitle">打造專屬你的 Calico Tally</p>
           </div>
         </div>
-        <img id="settingsCatImg" class="header-cat" src="cat-happy.png" alt="Happy Cat" />
+        <img id="settingsCatImg" class="header-cat" src="cat-coin.png" alt="Calico Cat" />
       </div>
 
       <!-- Manage Categories Card -->
       <section class="cute-card">
         <div class="card-header">
-          <h2 id="lblManageCat" class="card-title">Manage Categories</h2>
-          <span id="catCountBadge" class="count-badge">8 categories</span>
+          <h2 id="lblManageCat" class="card-title">管理分類</h2>
+          <span id="catCountBadge" class="count-badge">8 個分類</span>
         </div>
 
         <div class="segment-wrap">
-          <button id="setExpenseTab" class="segment-btn active-expense" type="button">↗ Expense</button>
-          <button id="setIncomeTab" class="segment-btn" type="button">↙ Income</button>
+          <button id="setExpenseTab" class="segment-btn active-expense" type="button">↗ 支出</button>
+          <button id="setIncomeTab" class="segment-btn" type="button">↙ 收入</button>
         </div>
 
         <div id="settingsCatPills" class="tag-cloud"></div>
 
         <div class="sub-box">
-          <h3 id="lblAddNewCat" class="sub-box-title">+ Add New Category</h3>
-          <input id="newCatName" class="cute-input" type="text" placeholder="Category name" />
+          <h3 id="lblAddNewCat" class="sub-box-title">+ 新增分類</h3>
+          <input id="newCatName" class="cute-input" type="text" placeholder="分類名稱（如：薪水·家教）" />
 
           <div class="picker-row">
-            <span id="lblIcon" class="picker-label">Icon</span>
+            <span id="lblIcon" class="picker-label">圖示</span>
             <div id="iconPicker" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
           </div>
 
           <div class="picker-row">
-            <span id="lblColor" class="picker-label">Color</span>
+            <input id="customIconInput" class="cute-input" type="text" maxlength="4" placeholder="自訂 Emoji / 圖案（如 🧋、💼）" style="flex:1;" />
+            <label class="mini-icon-btn" style="cursor:pointer;">
+              🖼️ 圖片
+              <input id="customIconFile" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <div class="picker-row">
+            <span id="lblColor" class="picker-label">顏色</span>
             <div id="colorPicker" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
           </div>
 
-          <button id="addCategoryBtn" class="action-btn" type="button">Add Category</button>
+          <button id="addCategoryBtn" class="action-btn" type="button">新增分類</button>
         </div>
       </section>
 
       <!-- Payment Methods Card -->
       <section class="cute-card">
         <div class="card-header" style="margin-bottom:4px;">
-          <h2 id="lblPayMethods" class="card-title">Payment Methods</h2>
+          <h2 id="lblPayMethods" class="card-title">付款方式</h2>
         </div>
-        <p id="lblPaySub" class="page-subtitle" style="margin-bottom:14px;">Choose which tags appear when you log a record.</p>
+        <p id="lblPaySub" class="page-subtitle" style="margin-bottom:14px;">選擇記帳時顯示的付款標籤。</p>
 
         <div id="settingsPayPills" class="tag-cloud"></div>
 
         <div class="inline-add-row">
-          <input id="newPayName" class="cute-input" type="text" placeholder="New payment method" />
-          <button id="addPayBtn" class="small-mint-btn" type="button">+ Add</button>
+          <input id="newPayName" class="cute-input" type="text" placeholder="新增付款方式" />
+          <button id="addPayBtn" class="small-mint-btn" type="button">+ 新增</button>
         </div>
       </section>
 
-      <!-- Theme & Currency Card -->
+      <!-- Theme Only Card -->
       <section class="cute-card">
         <div class="card-header">
-          <h2 id="lblAppearance" class="card-title">Theme & Currency</h2>
+          <h2 id="lblAppearance" class="card-title">主題配色</h2>
         </div>
-        <div class="form-2col" style="margin-bottom:0;">
-          <select id="themeSelect" class="cute-select">
-            <option value="calico">Calico Cream</option>
-            <option value="matcha">Matcha Milk</option>
-            <option value="berry">Berry Tart</option>
-            <option value="sky">Sky Breeze</option>
-            <option value="lavender">Lavender Mist</option>
-          </select>
-          <input id="currencyInput" class="cute-input" type="text" maxlength="5" placeholder="$" />
-        </div>
+        <select id="themeSelect" class="cute-select">
+          <option value="calico">Calico Cream 三花奶油</option>
+          <option value="matcha">Matcha Milk 抹茶牛奶</option>
+          <option value="berry">Berry Tart 莓果塔</option>
+          <option value="sky">Sky Breeze 天空微風</option>
+          <option value="lavender">Lavender Mist 薰衣草霧</option>
+        </select>
       </section>
 
       <!-- Google Account & Cloud Sync Card -->
       <section class="cute-card">
         <div class="card-header">
-          <h2 id="lblCloudTitle" class="card-title">Google Account & Cloud Sync</h2>
+          <h2 id="lblCloudTitle" class="card-title">Google 帳號與雲端同步</h2>
         </div>
-        <p id="cloudStatusText" class="page-subtitle" style="margin-bottom:12px;">Not signed in (saved on this iPhone).</p>
+        <p id="cloudStatusText" class="page-subtitle" style="margin-bottom:12px;">尚未登入（目前儲存在本機）</p>
 
-        <button id="googleLoginBtn" class="action-btn" style="margin-top:0;" type="button">Sign in with Google</button>
-        <button id="googleLogoutBtn" class="action-btn secondary hidden" style="margin-top:0;" type="button">Sign out</button>
+        <button id="googleLoginBtn" class="action-btn" style="margin-top:0;" type="button">使用 Google 登入</button>
+        <button id="googleLogoutBtn" class="action-btn secondary hidden" style="margin-top:0;" type="button">登出</button>
 
         <div class="sync-grid">
-          <button id="cloudUploadBtn" class="action-btn mint" style="margin-top:0;" type="button" disabled>☁️ Upload Sync</button>
-          <button id="cloudRestoreBtn" class="action-btn secondary" style="margin-top:0;" type="button" disabled>⬇️ Restore Cloud</button>
+          <button id="cloudUploadBtn" class="action-btn mint" style="margin-top:0;" type="button" disabled>☁️ 立即上傳</button>
+          <button id="cloudRestoreBtn" class="action-btn secondary" style="margin-top:0;" type="button" disabled>⬇️ 雲端還原</button>
         </div>
       </section>
     </div>
@@ -741,23 +894,38 @@
     const provider = new GoogleAuthProvider();
     const db = getFirestore(app);
 
-    const STORAGE_KEY = "calico_tally_cute_v2";
+    const STORAGE_KEY = "calico_tally_ux_v3";
+    const CURRENCY = "$";
 
     const PASTEL_COLORS = ["#f7c5b8", "#b8e3c8", "#f9d6dc", "#f7e1a8", "#dfd4f2"];
     const ICON_OPTIONS = ["🐾", "🐱", "🐟", "☕", "🛍️", "🚃", "🧾", "💰"];
 
+    const BUILTIN_LABELS = {
+      Food: { en: "Food", "zh-Hant": "餐飲" },
+      Transport: { en: "Transport", "zh-Hant": "交通" },
+      Fun: { en: "Fun", "zh-Hant": "娛樂" },
+      Shopping: { en: "Shopping", "zh-Hant": "購物" },
+      Travel: { en: "Travel", "zh-Hant": "旅遊" },
+      Bills: { en: "Bills", "zh-Hant": "帳單" },
+      Cafe: { en: "Cafe", "zh-Hant": "咖啡" },
+      Other: { en: "Other", "zh-Hant": "其他" },
+      Salary: { en: "Salary", "zh-Hant": "薪水" },
+      Bonus: { en: "Bonus", "zh-Hant": "獎金" },
+      Gift: { en: "Gift", "zh-Hant": "禮物" }
+    };
+
     const DEFAULT_CATEGORIES = [
-      { id: "c1", type: "expense", name: "Food", icon: "🐟", color: "#f7c5b8" },
-      { id: "c2", type: "expense", name: "Transport", icon: "🚃", color: "#dfd4f2" },
-      { id: "c3", type: "expense", name: "Fun", icon: "🐱", color: "#f9d6dc" },
-      { id: "c4", type: "expense", name: "Shopping", icon: "🛍️", color: "#f7e1a8" },
-      { id: "c5", type: "expense", name: "Travel", icon: "🧳", color: "#cde3d6" },
-      { id: "c6", type: "expense", name: "Bills", icon: "🧾", color: "#b8e3c8" },
-      { id: "c7", type: "expense", name: "Cafe", icon: "☕", color: "#f3e3d3" },
-      { id: "c8", type: "expense", name: "Other", icon: "🐾", color: "#f7e1a8" },
-      { id: "c9", type: "income", name: "Salary", icon: "💰", color: "#b8e3c8" },
-      { id: "c10", type: "income", name: "Bonus", icon: "🐱", color: "#f7e1a8" },
-      { id: "c11", type: "income", name: "Gift", icon: "🐾", color: "#f9d6dc" }
+      { id: "c1", type: "expense", builtinKey: "Food", name: "Food", icon: "🐟", color: "#f7c5b8" },
+      { id: "c2", type: "expense", builtinKey: "Transport", name: "Transport", icon: "🚃", color: "#dfd4f2" },
+      { id: "c3", type: "expense", builtinKey: "Fun", name: "Fun", icon: "🐱", color: "#f9d6dc" },
+      { id: "c4", type: "expense", builtinKey: "Shopping", name: "Shopping", icon: "🛍️", color: "#f7e1a8" },
+      { id: "c5", type: "expense", builtinKey: "Travel", name: "Travel", icon: "🧳", color: "#cde3d6" },
+      { id: "c6", type: "expense", builtinKey: "Bills", name: "Bills", icon: "🧾", color: "#b8e3c8" },
+      { id: "c7", type: "expense", builtinKey: "Cafe", name: "Cafe", icon: "☕", color: "#f3e3d3" },
+      { id: "c8", type: "expense", builtinKey: "Other", name: "Other", icon: "🐾", color: "#f7e1a8" },
+      { id: "c9", type: "income", builtinKey: "Salary", name: "Salary", icon: "💰", color: "#b8e3c8" },
+      { id: "c10", type: "income", builtinKey: "Bonus", name: "Bonus", icon: "🐱", color: "#f7e1a8" },
+      { id: "c11", type: "income", builtinKey: "Gift", name: "Gift", icon: "🐾", color: "#f9d6dc" }
     ];
 
     const DEFAULT_PAYMENTS = [
@@ -769,50 +937,6 @@
     ];
 
     const i18n = {
-      en: {
-        homeSubtitle: "Make every coin count.",
-        langBtn: "繁中",
-        balance: "Current Balance",
-        income: "Income",
-        expense: "Expense",
-        logRecord: "Log a Record",
-        expTab: "↗ Expense",
-        incTab: "↙ Income",
-        amountPh: "Amount (0.00)",
-        payMethod: "Payment Method",
-        notePh: "Note (optional)",
-        saveRecord: "Save Record",
-        recentRecords: "Recent Records",
-        recordsCount: (n) => `${n} records`,
-        emptyTx: "No records yet. Tap Save Record above!",
-        settingsTitle: "Settings",
-        settingsSub: "Make Calico Tally yours.",
-        manageCat: "Manage Categories",
-        catCount: (n) => `${n} categories`,
-        addNewCat: "+ Add New Category",
-        catNamePh: "Category name",
-        icon: "Icon",
-        color: "Color",
-        addCatBtn: "Add Category",
-        payMethods: "Payment Methods",
-        paySub: "Choose which tags appear when you log a record.",
-        newPayPh: "New payment method",
-        addBtn: "+ Add",
-        appearance: "Theme & Currency",
-        cloudTitle: "Google Account & Cloud Sync",
-        notSignedIn: "Not signed in (saved locally).",
-        signedInAs: (mail) => `Signed in as ${mail}`,
-        signIn: "Sign in with Google",
-        signOut: "Sign out",
-        upload: "☁️ Upload Sync",
-        restore: "⬇️ Restore Cloud",
-        toastSaved: "Record saved! 🐾",
-        toastDeleted: "Record deleted",
-        toastUploaded: "Synced to cloud! ☁️",
-        toastRestored: "Restored from cloud! ✨",
-        toastNoBackup: "No cloud backup found yet",
-        toastAuthErr: "Google sign-in failed"
-      },
       "zh-Hant": {
         homeSubtitle: "三花貓陪你記下每一筆",
         langBtn: "EN",
@@ -820,12 +944,19 @@
         income: "總收入",
         expense: "總支出",
         logRecord: "新增記帳",
+        calBtn: "📅 月曆",
         expTab: "↗ 支出",
         incTab: "↙ 收入",
         amountPh: "金額 (0.00)",
         payMethod: "付款方式",
         notePh: "備註（選填）",
         saveRecord: "儲存紀錄",
+        reportTitle: "每月收支報表",
+        monthIncome: "本月收入",
+        monthExpense: "本月支出",
+        chartExp: "支出分布",
+        chartInc: "收入分布",
+        noChartData: "這個月份尚無對應紀錄",
         recentRecords: "近期明細",
         recordsCount: (n) => `${n} 筆紀錄`,
         emptyTx: "還沒有紀錄，快來記下第一筆吧！",
@@ -834,39 +965,107 @@
         manageCat: "管理分類",
         catCount: (n) => `${n} 個分類`,
         addNewCat: "+ 新增分類",
-        catNamePh: "分類名稱",
+        catNamePh: "分類名稱（例如：薪水·兼職、薪水·教學）",
         icon: "圖示",
+        customIconPh: "自訂 Emoji / 圖案（如 🧋、💼）",
         color: "顏色",
         addCatBtn: "新增分類",
         payMethods: "付款方式",
         paySub: "選擇記帳時顯示的付款標籤。",
         newPayPh: "新增付款方式",
         addBtn: "+ 新增",
-        appearance: "主題與幣別",
+        appearance: "主題配色",
         cloudTitle: "Google 帳號與雲端同步",
         notSignedIn: "尚未登入（目前儲存在本機）",
-        signedInAs: (mail) => `已登入：${mail}`,
+        signedInAs: (mail) => `已登入：${mail}（自動同步已開啟）`,
         signIn: "使用 Google 登入",
         signOut: "登出",
-        upload: "☁️ 上傳同步",
+        upload: "☁️ 立即上傳",
         restore: "⬇️ 雲端還原",
-        toastSaved: "已儲存紀錄！🐾",
+        toastSaved: "已儲存並同步！🐾",
         toastDeleted: "已刪除紀錄",
         toastUploaded: "已同步至雲端！☁️",
         toastRestored: "已從雲端還原！✨",
         toastNoBackup: "雲端尚無備份資料",
-        toastAuthErr: "Google 登入失敗"
+        toastAuthErr: "Google 登入失敗",
+        dayEmpty: "這天還沒有收支紀錄"
+      },
+      en: {
+        homeSubtitle: "Make every coin count.",
+        langBtn: "繁中",
+        balance: "Current Balance",
+        income: "Income",
+        expense: "Expense",
+        logRecord: "Log a Record",
+        calBtn: "📅 Calendar",
+        expTab: "↗ Expense",
+        incTab: "↙ Income",
+        amountPh: "Amount (0.00)",
+        payMethod: "Payment Method",
+        notePh: "Note (optional)",
+        saveRecord: "Save Record",
+        reportTitle: "Monthly Report",
+        monthIncome: "Month Income",
+        monthExpense: "Month Expense",
+        chartExp: "Expense Pie",
+        chartInc: "Income Pie",
+        noChartData: "No records for this month yet",
+        recentRecords: "Recent Records",
+        recordsCount: (n) => `${n} records`,
+        emptyTx: "No records yet. Tap Save Record above!",
+        settingsTitle: "Settings",
+        settingsSub: "Make Calico Tally yours.",
+        manageCat: "Manage Categories",
+        catCount: (n) => `${n} categories`,
+        addNewCat: "+ Add New Category",
+        catNamePh: "Category name (e.g. Salary · Job A, Salary · Tutor)",
+        icon: "Icon",
+        customIconPh: "Custom Emoji / text (e.g. 🧋, 💼)",
+        color: "Color",
+        addCatBtn: "Add Category",
+        payMethods: "Payment Methods",
+        paySub: "Choose which tags appear when you log a record.",
+        newPayPh: "New payment method",
+        addBtn: "+ Add",
+        appearance: "Theme",
+        cloudTitle: "Google Account & Cloud Sync",
+        notSignedIn: "Not signed in (saved locally).",
+        signedInAs: (mail) => `Signed in as ${mail} (Auto-sync ON)`,
+        signIn: "Sign in with Google",
+        signOut: "Sign out",
+        upload: "☁️ Upload Now",
+        restore: "⬇️ Restore Cloud",
+        toastSaved: "Saved & synced! 🐾",
+        toastDeleted: "Record deleted",
+        toastUploaded: "Synced to cloud! ☁️",
+        toastRestored: "Restored from cloud! ✨",
+        toastNoBackup: "No cloud backup found yet",
+        toastAuthErr: "Google sign-in failed",
+        dayEmpty: "No entries on this day"
       }
     };
+
+    function getCatLabel(cat, lang) {
+      if (cat.builtinKey && BUILTIN_LABELS[cat.builtinKey]) {
+        return BUILTIN_LABELS[cat.builtinKey][lang] || cat.name;
+      }
+      return cat.name;
+    }
+
+    function renderIconHtml(iconVal, size = 18) {
+      if (typeof iconVal === "string" && iconVal.startsWith("data:image")) {
+        return `<img src="${iconVal}" alt="" style="width:${size}px;height:${size}px;border-radius:6px;object-fit:cover;vertical-align:middle;" />`;
+      }
+      return iconVal || "🐾";
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
           return {
-            lang: "en",
+            lang: "zh-Hant",
             theme: "calico",
-            currency: "$",
             categories: DEFAULT_CATEGORIES,
             payments: DEFAULT_PAYMENTS,
             transactions: []
@@ -874,18 +1073,16 @@
         }
         const parsed = JSON.parse(raw);
         return {
-          lang: parsed.lang || "en",
+          lang: parsed.lang || "zh-Hant",
           theme: parsed.theme || "calico",
-          currency: parsed.currency || "$",
           categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : DEFAULT_CATEGORIES,
           payments: Array.isArray(parsed.payments) && parsed.payments.length ? parsed.payments : DEFAULT_PAYMENTS,
           transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
         };
       } catch {
         return {
-          lang: "en",
+          lang: "zh-Hant",
           theme: "calico",
-          currency: "$",
           categories: DEFAULT_CATEGORIES,
           payments: DEFAULT_PAYMENTS,
           transactions: []
@@ -895,17 +1092,45 @@
 
     let state = loadState();
     let currentUser = null;
+    let autoSyncTimer = null;
 
-    // UI transient selections
     let logType = "expense";
     let selectedLogCatId = null;
     let selectedLogPayId = null;
     let settingsCatType = "expense";
     let newCatIcon = ICON_OPTIONS[0];
     let newCatColor = PASTEL_COLORS[0];
+    let chartMode = "expense";
 
-    function saveState() {
+    const now = new Date();
+    const todayStr = now.toISOString().slice(0, 10);
+    let calYear = now.getFullYear();
+    let calMonth = now.getMonth(); // 0-11
+    let selectedCalDate = todayStr;
+
+    async function pushCloudBackup(silent = false) {
+      if (!currentUser) return;
+      const t = i18n[state.lang] || i18n["zh-Hant"];
+      const ref = doc(db, "users", currentUser.uid, "calicoTally", "backup");
+      await setDoc(ref, {
+        lang: state.lang,
+        theme: state.theme,
+        currency: CURRENCY,
+        categories: state.categories,
+        payments: state.payments,
+        transactions: state.transactions,
+        updatedAt: new Date().toISOString()
+      });
+      if (!silent) showToast(t.toastUploaded);
+    }
+
+    function scheduleAutoSync() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!currentUser) return;
+      clearTimeout(autoSyncTimer);
+      autoSyncTimer = setTimeout(() => {
+        pushCloudBackup(true).catch(() => {});
+      }, 1500);
     }
 
     function showToast(msg) {
@@ -922,27 +1147,160 @@
         minimumFractionDigits: Number.isInteger(val) ? 0 : 2,
         maximumFractionDigits: 2
       });
-      return `${val < 0 ? "-" : ""}${state.currency}${abs}`;
+      return `${val < 0 ? "-" : ""}${CURRENCY}${abs}`;
+    }
+
+    function renderPieChart(monthPrefix) {
+      const t = i18n[state.lang] || i18n["zh-Hant"];
+      const monthTxs = state.transactions.filter(
+        (tx) => (tx.date || "").startsWith(monthPrefix) && tx.type === chartMode
+      );
+
+      let mInc = 0;
+      let mExp = 0;
+      for (const tx of state.transactions) {
+        if ((tx.date || "").startsWith(monthPrefix)) {
+          if (tx.type === "income") mInc += Number(tx.amount) || 0;
+          else mExp += Number(tx.amount) || 0;
+        }
+      }
+      document.getElementById("monthIncomeDisplay").textContent = fmtMoney(mInc);
+      document.getElementById("monthExpenseDisplay").textContent = fmtMoney(mExp);
+
+      const grouped = new Map();
+      let total = 0;
+      for (const tx of monthTxs) {
+        const amt = Number(tx.amount) || 0;
+        total += amt;
+        const label = tx.builtinKey && BUILTIN_LABELS[tx.builtinKey]
+          ? (BUILTIN_LABELS[tx.builtinKey][state.lang] || tx.catName)
+          : tx.catName;
+        const prev = grouped.get(label) || { label, amount: 0, color: tx.catColor || "#f7c5b8" };
+        prev.amount += amt;
+        grouped.set(label, prev);
+      }
+
+      const svg = document.getElementById("pieSvg");
+      const breakdown = document.getElementById("pieBreakdown");
+      svg.innerHTML = "";
+      breakdown.innerHTML = "";
+
+      if (total <= 0) {
+        svg.innerHTML = `<circle cx="60" cy="60" r="46" fill="#efe3d8" />`;
+        const p = document.createElement("div");
+        p.className = "page-subtitle";
+        p.textContent = t.noChartData;
+        breakdown.appendChild(p);
+        return;
+      }
+
+      const slices = Array.from(grouped.values()).sort((a, b) => b.amount - a.amount);
+      const cx = 60, cy = 60, r = 48;
+      let startAngle = -Math.PI / 2;
+
+      for (const s of slices) {
+        const ratio = s.amount / total;
+        const endAngle = startAngle + ratio * Math.PI * 2;
+
+        if (slices.length === 1) {
+          svg.innerHTML += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${s.color}" />`;
+        } else {
+          const x1 = cx + r * Math.cos(startAngle);
+          const y1 = cy + r * Math.sin(startAngle);
+          const x2 = cx + r * Math.cos(endAngle);
+          const y2 = cy + r * Math.sin(endAngle);
+          const largeArc = ratio > 0.5 ? 1 : 0;
+          const d = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+          svg.innerHTML += `<path d="${d}" fill="${s.color}" stroke="#ffffff" stroke-width="1.5" />`;
+        }
+        startAngle = endAngle;
+
+        const row = document.createElement("div");
+        row.className = "breakdown-item";
+        row.innerHTML = `<span><span class="dot" style="background:${s.color}"></span><strong>${s.label}</strong> (${Math.round(ratio * 100)}%)</span><span>${fmtMoney(s.amount)}</span>`;
+        breakdown.appendChild(row);
+      }
+    }
+
+    function renderMiniCalendar() {
+      const t = i18n[state.lang] || i18n["zh-Hant"];
+      const labelEl = document.getElementById("calMonthLabel");
+      const gridEl = document.getElementById("calGrid");
+      const dayRecEl = document.getElementById("calDayRecords");
+
+      const monthStr = `${calYear}-${String(calMonth + 1).padStart(2, "0")}`;
+      labelEl.textContent = `${calYear} / ${String(calMonth + 1).padStart(2, "0")}`;
+
+      const dows = state.lang === "zh-Hant"
+        ? ["日", "一", "二", "三", "四", "五", "六"]
+        : ["S", "M", "T", "W", "T", "F", "S"];
+
+      gridEl.innerHTML = "";
+      for (const d of dows) {
+        const div = document.createElement("div");
+        div.className = "cal-dow";
+        div.textContent = d;
+        gridEl.appendChild(div);
+      }
+
+      const txDates = new Set(state.transactions.map((x) => x.date));
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        gridEl.appendChild(document.createElement("div"));
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${monthStr}-${String(day).padStart(2, "0")}`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cal-day ${txDates.has(dateStr) ? "has-tx" : ""} ${selectedCalDate === dateStr ? "active" : ""}`;
+        btn.textContent = String(day);
+        btn.onclick = () => {
+          selectedCalDate = dateStr;
+          document.getElementById("logDate").value = dateStr;
+          renderMiniCalendar();
+        };
+        gridEl.appendChild(btn);
+      }
+
+      const dayTxs = state.transactions.filter((x) => x.date === selectedCalDate);
+      dayRecEl.innerHTML = `<div style="font-weight:800;margin-bottom:6px;">${selectedCalDate}</div>`;
+      if (!dayTxs.length) {
+        dayRecEl.innerHTML += `<div class="page-subtitle">${t.dayEmpty}</div>`;
+      } else {
+        for (const item of dayTxs) {
+          const sign = item.type === "income" ? "+" : "-";
+          const color = item.type === "income" ? "var(--income)" : "var(--expense)";
+          dayRecEl.innerHTML += `<div style="display:flex;justify-content:space-between;padding:4px 0;"><span>${item.catName}${item.note ? ` · ${item.note}` : ""}</span><strong style="color:${color}">${sign}${fmtMoney(item.amount)}</strong></div>`;
+        }
+      }
     }
 
     function renderAll() {
-      const t = i18n[state.lang] || i18n.en;
+      const t = i18n[state.lang] || i18n["zh-Hant"];
       document.documentElement.lang = state.lang;
       document.body.dataset.theme = state.theme;
 
-      // Texts
       document.getElementById("homeSubtitle").textContent = t.homeSubtitle;
       document.getElementById("langToggleBtn").textContent = t.langBtn;
       document.getElementById("lblBalance").textContent = t.balance;
       document.getElementById("lblTotalIncome").textContent = t.income;
       document.getElementById("lblTotalExpense").textContent = t.expense;
       document.getElementById("lblLogRecord").textContent = t.logRecord;
+      document.getElementById("toggleCalBtn").textContent = t.calBtn;
       document.getElementById("logExpenseTab").textContent = t.expTab;
       document.getElementById("logIncomeTab").textContent = t.incTab;
       document.getElementById("logAmount").placeholder = t.amountPh;
       document.getElementById("lblSelectPay").textContent = t.payMethod;
       document.getElementById("logNote").placeholder = t.notePh;
       document.getElementById("saveRecordBtn").textContent = t.saveRecord;
+      document.getElementById("lblReportTitle").textContent = t.reportTitle;
+      document.getElementById("lblMonthIncome").textContent = t.monthIncome;
+      document.getElementById("lblMonthExpense").textContent = t.monthExpense;
+      document.getElementById("chartExpTab").textContent = t.chartExp;
+      document.getElementById("chartIncTab").textContent = t.chartInc;
       document.getElementById("lblHistory").textContent = t.recentRecords;
       document.getElementById("recordCountBadge").textContent = t.recordsCount(state.transactions.length);
 
@@ -954,6 +1312,7 @@
       document.getElementById("lblAddNewCat").textContent = t.addNewCat;
       document.getElementById("newCatName").placeholder = t.catNamePh;
       document.getElementById("lblIcon").textContent = t.icon;
+      document.getElementById("customIconInput").placeholder = t.customIconPh;
       document.getElementById("lblColor").textContent = t.color;
       document.getElementById("addCategoryBtn").textContent = t.addCatBtn;
       document.getElementById("lblPayMethods").textContent = t.payMethods;
@@ -968,11 +1327,8 @@
       document.getElementById("cloudRestoreBtn").textContent = t.restore;
 
       document.getElementById("themeSelect").value = state.theme;
-      document.getElementById("currencyInput").value = state.currency;
 
-      // Balance math
-      let inc = 0;
-      let exp = 0;
+      let inc = 0, exp = 0;
       for (const tx of state.transactions) {
         if (tx.type === "income") inc += Number(tx.amount) || 0;
         else exp += Number(tx.amount) || 0;
@@ -983,11 +1339,9 @@
       document.getElementById("expenseDisplay").textContent = fmtMoney(exp);
       document.getElementById("mascotImg").src = bal < 0 ? "cat-sleep.png" : "cat-happy.png";
 
-      // Home Log Tabs
       document.getElementById("logExpenseTab").className = `segment-btn ${logType === "expense" ? "active-expense" : ""}`;
       document.getElementById("logIncomeTab").className = `segment-btn ${logType === "income" ? "active-income" : ""}`;
 
-      // Home Category Pills
       const logCats = state.categories.filter((c) => c.type === logType);
       if (!logCats.some((c) => c.id === selectedLogCatId)) {
         selectedLogCatId = logCats[0]?.id || null;
@@ -999,7 +1353,7 @@
         btn.type = "button";
         btn.className = `tag-pill ${c.id === selectedLogCatId ? "selected" : ""}`;
         btn.style.background = c.color;
-        btn.textContent = `${c.icon} ${c.name}`;
+        btn.innerHTML = `${renderIconHtml(c.icon, 16)} <span>${getCatLabel(c, state.lang)}</span>`;
         btn.onclick = () => {
           selectedLogCatId = c.id;
           renderAll();
@@ -1007,7 +1361,6 @@
         logCatWrap.appendChild(btn);
       }
 
-      // Home Payment Pills
       if (!state.payments.some((p) => p.id === selectedLogPayId)) {
         selectedLogPayId = state.payments[0]?.id || null;
       }
@@ -1026,7 +1379,11 @@
         logPayWrap.appendChild(btn);
       }
 
-      // Transaction History
+      document.getElementById("chartExpTab").className = `segment-btn ${chartMode === "expense" ? "active-expense" : ""}`;
+      document.getElementById("chartIncTab").className = `segment-btn ${chartMode === "income" ? "active-income" : ""}`;
+      const monthVal = document.getElementById("reportMonthInput").value || todayStr.slice(0, 7);
+      renderPieChart(monthVal);
+
       const txList = document.getElementById("txList");
       txList.innerHTML = "";
       if (!state.transactions.length) {
@@ -1045,12 +1402,16 @@
           const badge = document.createElement("div");
           badge.className = "tx-badge";
           badge.style.background = tx.catColor || "#f7c5b8";
-          badge.textContent = tx.catIcon || "🐾";
+          badge.innerHTML = renderIconHtml(tx.catIcon, 20);
+
+          const displayCat = tx.builtinKey && BUILTIN_LABELS[tx.builtinKey]
+            ? (BUILTIN_LABELS[tx.builtinKey][state.lang] || tx.catName)
+            : tx.catName;
 
           const info = document.createElement("div");
           const title = document.createElement("div");
           title.className = "tx-title";
-          title.textContent = tx.catName + (tx.note ? ` · ${tx.note}` : "");
+          title.textContent = displayCat + (tx.note ? ` · ${tx.note}` : "");
 
           const sub = document.createElement("div");
           sub.className = "tx-sub";
@@ -1072,7 +1433,7 @@
           del.textContent = "✕";
           del.onclick = () => {
             state.transactions = state.transactions.filter((x) => x.id !== tx.id);
-            saveState();
+            scheduleAutoSync();
             renderAll();
             showToast(t.toastDeleted);
           };
@@ -1083,7 +1444,7 @@
         }
       }
 
-      // Settings Category Tabs & List
+      // Settings Categories
       document.getElementById("setExpenseTab").className = `segment-btn ${settingsCatType === "expense" ? "active-expense" : ""}`;
       document.getElementById("setIncomeTab").className = `segment-btn ${settingsCatType === "income" ? "active-income" : ""}`;
 
@@ -1096,14 +1457,14 @@
         const pill = document.createElement("div");
         pill.className = "tag-pill";
         pill.style.background = c.color;
-        pill.innerHTML = `<span>${c.icon} ${c.name}</span>`;
+        pill.innerHTML = `${renderIconHtml(c.icon, 16)} <span>${getCatLabel(c, state.lang)}</span>`;
         if (filteredSetCats.length > 1) {
           const x = document.createElement("span");
           x.className = "tag-close";
           x.textContent = "×";
           x.onclick = () => {
             state.categories = state.categories.filter((item) => item.id !== c.id);
-            saveState();
+            scheduleAutoSync();
             renderAll();
           };
           pill.appendChild(x);
@@ -1111,7 +1472,6 @@
         setCatWrap.appendChild(pill);
       }
 
-      // Icon & Color Pickers
       const iconPicker = document.getElementById("iconPicker");
       iconPicker.innerHTML = "";
       for (const ic of ICON_OPTIONS) {
@@ -1121,6 +1481,7 @@
         b.textContent = ic;
         b.onclick = () => {
           newCatIcon = ic;
+          document.getElementById("customIconInput").value = "";
           renderAll();
         };
         iconPicker.appendChild(b);
@@ -1141,7 +1502,6 @@
         colorPicker.appendChild(b);
       }
 
-      // Settings Payment Pills
       const setPayWrap = document.getElementById("settingsPayPills");
       setPayWrap.innerHTML = "";
       for (const p of state.payments) {
@@ -1155,7 +1515,7 @@
           x.textContent = "×";
           x.onclick = () => {
             state.payments = state.payments.filter((item) => item.id !== p.id);
-            saveState();
+            scheduleAutoSync();
             renderAll();
           };
           pill.appendChild(x);
@@ -1163,7 +1523,6 @@
         setPayWrap.appendChild(pill);
       }
 
-      // Cloud Auth UI
       const statusEl = document.getElementById("cloudStatusText");
       const loginBtn = document.getElementById("googleLoginBtn");
       const logoutBtn = document.getElementById("googleLogoutBtn");
@@ -1183,12 +1542,15 @@
         upBtn.disabled = true;
         downBtn.disabled = true;
       }
+
+      if (!document.getElementById("miniCalDrawer").classList.contains("hidden")) {
+        renderMiniCalendar();
+      }
     }
 
-    // Initialize today's date
-    document.getElementById("logDate").valueAsDate = new Date();
+    document.getElementById("logDate").value = todayStr;
+    document.getElementById("reportMonthInput").value = todayStr.slice(0, 7);
 
-    // View Switching
     document.getElementById("openSettingsBtn").onclick = () => {
       document.getElementById("homeView").classList.add("hidden");
       document.getElementById("settingsView").classList.remove("hidden");
@@ -1201,45 +1563,68 @@
       window.scrollTo(0, 0);
     };
 
-    // Language & Theme
     document.getElementById("langToggleBtn").onclick = () => {
-      state.lang = state.lang === "en" ? "zh-Hant" : "en";
-      saveState();
+      state.lang = state.lang === "zh-Hant" ? "en" : "zh-Hant";
+      scheduleAutoSync();
       renderAll();
     };
 
     document.getElementById("themeSelect").onchange = (e) => {
       state.theme = e.target.value;
-      saveState();
+      scheduleAutoSync();
       renderAll();
     };
 
-    document.getElementById("currencyInput").oninput = (e) => {
-      state.currency = e.target.value.trim() || "$";
-      saveState();
+    document.getElementById("homeCatIcon").onclick = () => showToast("(=^･ω･^=) 喵～");
+    document.getElementById("mascotImg").onclick = () => showToast("🐾 好好記帳，罐罐滿滿！");
+    document.getElementById("settingsCatImg").onclick = () => showToast("✨ 可愛風格已保留！");
+
+    // Mini Calendar Toggle & Controls
+    document.getElementById("toggleCalBtn").onclick = () => {
+      const drawer = document.getElementById("miniCalDrawer");
+      drawer.classList.toggle("hidden");
+      if (!drawer.classList.contains("hidden")) {
+        const cur = document.getElementById("logDate").value || todayStr;
+        selectedCalDate = cur;
+        const [y, m] = cur.split("-").map(Number);
+        calYear = y || now.getFullYear();
+        calMonth = (m ? m - 1 : now.getMonth());
+        renderMiniCalendar();
+      }
+    };
+
+    document.getElementById("calPrevMonth").onclick = () => {
+      calMonth -= 1;
+      if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+      renderMiniCalendar();
+    };
+
+    document.getElementById("calNextMonth").onclick = () => {
+      calMonth += 1;
+      if (calMonth > 11) { calMonth = 0; calYear += 1; }
+      renderMiniCalendar();
+    };
+
+    document.getElementById("logDate").onchange = (e) => {
+      if (!e.target.value) return;
+      selectedCalDate = e.target.value;
+      const [y, m] = selectedCalDate.split("-").map(Number);
+      calYear = y;
+      calMonth = m - 1;
       renderAll();
     };
 
-    // Easter Eggs
-    document.getElementById("homeCatIcon").onclick = () => showToast("(=^･ω･^=) Meow!");
-    document.getElementById("mascotImg").onclick = () => showToast("🐾 Keep tracking, treats incoming!");
-    document.getElementById("settingsCatImg").onclick = () => showToast("✨ Purr-fect customization!");
+    document.getElementById("reportMonthInput").onchange = () => renderAll();
+    document.getElementById("chartExpTab").onclick = () => { chartMode = "expense"; renderAll(); };
+    document.getElementById("chartIncTab").onclick = () => { chartMode = "income"; renderAll(); };
 
-    // Home Log Type Tabs
-    document.getElementById("logExpenseTab").onclick = () => {
-      logType = "expense";
-      renderAll();
-    };
-    document.getElementById("logIncomeTab").onclick = () => {
-      logType = "income";
-      renderAll();
-    };
+    document.getElementById("logExpenseTab").onclick = () => { logType = "expense"; renderAll(); };
+    document.getElementById("logIncomeTab").onclick = () => { logType = "income"; renderAll(); };
 
-    // Save Record
     document.getElementById("saveRecordBtn").onclick = () => {
-      const t = i18n[state.lang] || i18n.en;
+      const t = i18n[state.lang] || i18n["zh-Hant"];
       const amount = parseFloat(document.getElementById("logAmount").value);
-      const date = document.getElementById("logDate").value;
+      const date = document.getElementById("logDate").value || todayStr;
       const note = document.getElementById("logNote").value.trim();
 
       if (!amount || amount <= 0) return;
@@ -1253,45 +1638,63 @@
         amount,
         date,
         note,
+        builtinKey: cat?.builtinKey || "",
         catName: cat ? cat.name : "Other",
         catIcon: cat ? cat.icon : "🐾",
         catColor: cat ? cat.color : "#f7c5b8",
         payName: pay ? pay.name : ""
       });
 
-      saveState();
+      selectedCalDate = date;
+      scheduleAutoSync();
       renderAll();
       document.getElementById("logAmount").value = "";
       document.getElementById("logNote").value = "";
       showToast(t.toastSaved);
     };
 
-    // Settings Category Tabs & Add
-    document.getElementById("setExpenseTab").onclick = () => {
-      settingsCatType = "expense";
-      renderAll();
+    document.getElementById("setExpenseTab").onclick = () => { settingsCatType = "expense"; renderAll(); };
+    document.getElementById("setIncomeTab").onclick = () => { settingsCatType = "income"; renderAll(); };
+
+    document.getElementById("customIconInput").oninput = (e) => {
+      const val = e.target.value.trim();
+      if (val) newCatIcon = val;
     };
-    document.getElementById("setIncomeTab").onclick = () => {
-      settingsCatType = "income";
-      renderAll();
+
+    document.getElementById("customIconFile").onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          newCatIcon = reader.result;
+          renderAll();
+        }
+      };
+      reader.readAsDataURL(file);
     };
 
     document.getElementById("addCategoryBtn").onclick = () => {
       const name = document.getElementById("newCatName").value.trim();
       if (!name) return;
+      const customText = document.getElementById("customIconInput").value.trim();
+      const iconToUse = customText || newCatIcon;
+
       state.categories.push({
         id: `cat_${Date.now()}`,
         type: settingsCatType,
+        builtinKey: "",
         name,
-        icon: newCatIcon,
+        icon: iconToUse,
         color: newCatColor
       });
+
       document.getElementById("newCatName").value = "";
-      saveState();
+      document.getElementById("customIconInput").value = "";
+      scheduleAutoSync();
       renderAll();
     };
 
-    // Add Payment Method
     document.getElementById("addPayBtn").onclick = () => {
       const name = document.getElementById("newPayName").value.trim();
       if (!name) return;
@@ -1303,13 +1706,12 @@
         color
       });
       document.getElementById("newPayName").value = "";
-      saveState();
+      scheduleAutoSync();
       renderAll();
     };
 
-    // Firebase Auth & Firestore Sync
     document.getElementById("googleLoginBtn").onclick = async () => {
-      const t = i18n[state.lang] || i18n.en;
+      const t = i18n[state.lang] || i18n["zh-Hant"];
       try {
         await signInWithPopup(auth, provider);
       } catch {
@@ -1323,18 +1725,12 @@
 
     document.getElementById("cloudUploadBtn").onclick = async () => {
       if (!currentUser) return;
-      const t = i18n[state.lang] || i18n.en;
-      const ref = doc(db, "users", currentUser.uid, "calicoTally", "backup");
-      await setDoc(ref, {
-        ...state,
-        updatedAt: new Date().toISOString()
-      });
-      showToast(t.toastUploaded);
+      await pushCloudBackup(false);
     };
 
     document.getElementById("cloudRestoreBtn").onclick = async () => {
       if (!currentUser) return;
-      const t = i18n[state.lang] || i18n.en;
+      const t = i18n[state.lang] || i18n["zh-Hant"];
       const ref = doc(db, "users", currentUser.uid, "calicoTally", "backup");
       const snap = await getDoc(ref);
       if (!snap.exists()) {
@@ -1345,12 +1741,11 @@
       state = {
         lang: data.lang || state.lang,
         theme: data.theme || state.theme,
-        currency: data.currency || state.currency,
         categories: Array.isArray(data.categories) && data.categories.length ? data.categories : state.categories,
         payments: Array.isArray(data.payments) && data.payments.length ? data.payments : state.payments,
         transactions: Array.isArray(data.transactions) ? data.transactions : []
       };
-      saveState();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
       showToast(t.toastRestored);
     };
