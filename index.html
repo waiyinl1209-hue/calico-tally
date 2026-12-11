@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#f59e0b" />
+  <meta name="theme-color" content="#fdf8f2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Calico Tally" />
@@ -12,204 +12,432 @@
   <title>Calico Tally</title>
   <style>
     :root {
-      --bg: #fffaf3;
+      --bg: #fdf8f2;
       --card: #ffffff;
-      --text: #2b2118;
-      --muted: #7c6a58;
-      --accent: #ea7c2c;
-      --accent-soft: #fde8d7;
-      --income: #16a34a;
-      --expense: #dc2626;
-      --border: #f0e2d2;
+      --subcard: #fcf3ec;
+      --text: #4a3525;
+      --muted: #8c7361;
+      --primary: #f29f8d;
+      --primary-text: #4a261d;
+      --mint: #b8e3c8;
+      --peach: #f7c5b8;
+      --yellow: #f7e1a8;
+      --lavender: #dfd4f2;
+      --sage: #cde3d6;
+      --border: #efe3d8;
+      --income: #2e8b57;
+      --expense: #d9534f;
     }
 
     body[data-theme="matcha"] {
-      --bg: #f4f9f4;
-      --card: #ffffff;
-      --text: #1c2b20;
-      --muted: #58705e;
-      --accent: #3b8256;
-      --accent-soft: #dcf2e3;
-      --border: #d7e8dc;
+      --bg: #f3f8f4;
+      --subcard: #eaf4ed;
+      --text: #243b2c;
+      --muted: #607d6a;
+      --primary: #8cc9a3;
+      --primary-text: #183623;
+      --border: #dcebe0;
     }
 
     body[data-theme="berry"] {
-      --bg: #fdf5f8;
-      --card: #ffffff;
-      --text: #2e1824;
-      --muted: #7d566b;
-      --accent: #d94e86;
-      --accent-soft: #fce0ec;
-      --border: #f5d6e4;
+      --bg: #fdf4f7;
+      --subcard: #fcebf1;
+      --text: #472535;
+      --muted: #8a5e73;
+      --primary: #f29cb8;
+      --primary-text: #471828;
+      --border: #f3dce4;
     }
 
     body[data-theme="sky"] {
-      --bg: #f3f8fc;
-      --card: #ffffff;
-      --text: #182635;
-      --muted: #546d86;
-      --accent: #2b7de9;
-      --accent-soft: #dcebff;
-      --border: #d4e4f7;
+      --bg: #f2f7fc;
+      --subcard: #e7f1fa;
+      --text: #22354a;
+      --muted: #5d7691;
+      --primary: #93c2f2;
+      --primary-text: #152b42;
+      --border: #d8e6f5;
     }
 
     body[data-theme="lavender"] {
-      --bg: #f8f5fc;
-      --card: #ffffff;
-      --text: #241b33;
-      --muted: #695a82;
-      --accent: #7c5dfa;
-      --accent-soft: #e9e2ff;
-      --border: #e1d8f5;
+      --bg: #f7f4fc;
+      --subcard: #efe9fa;
+      --text: #33264a;
+      --muted: #71618f;
+      --primary: #bba6f2;
+      --primary-text: #251740;
+      --border: #e3dbf5;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       margin: 0;
-      padding: calc(16px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+      font-family: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .app {
-      max-width: 560px;
+    .container {
+      max-width: 480px;
       margin: 0 auto;
     }
 
-    header {
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
-    .brand {
+    .title-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      object-fit: cover;
-      background: var(--accent-soft);
+    .circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      box-shadow: 0 3px 10px rgba(74, 53, 37, 0.04);
     }
 
-    .brand h1 {
+    .pill-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(74, 53, 37, 0.04);
+    }
+
+    .page-title {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
-    .brand p {
+    .page-subtitle {
       margin: 2px 0 0;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
-    .header-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    button {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.9rem;
+    .header-cat {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      object-fit: contain;
       cursor: pointer;
     }
 
-    button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 600;
+    /* Cute Cards */
+    .cute-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 28px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(74, 53, 37, 0.04);
     }
 
-    button:disabled {
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .count-badge {
+      background: var(--subcard);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Segmented Toggle */
+    .segment-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .segment-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .segment-btn.active-expense {
+      background: var(--peach);
+      border: 1.5px solid var(--text);
+    }
+
+    .segment-btn.active-income {
+      background: var(--mint);
+      border: 1.5px solid var(--text);
+    }
+
+    /* Pastel Tag Pills */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .tag-pill.selected {
+      border-color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .tag-close {
+      font-size: 0.8rem;
+      opacity: 0.65;
+      margin-left: 2px;
+      padding: 0 2px;
+    }
+
+    /* Sub-box inside card */
+    .sub-box {
+      background: var(--subcard);
+      border-radius: 22px;
+      padding: 16px;
+      margin-top: 8px;
+    }
+
+    .sub-box-title {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .cute-input, .cute-select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .cute-input:focus, .cute-select:focus {
+      border-color: var(--primary);
+    }
+
+    .picker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .picker-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 44px;
+    }
+
+    .icon-choice {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .icon-choice.active {
+      background: var(--peach);
+      border-color: var(--text);
+    }
+
+    .color-choice {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(74, 53, 37, 0.15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .color-choice.active {
+      border: 2px solid var(--text);
+    }
+
+    .action-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--text);
+      background: var(--primary);
+      color: var(--primary-text);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .action-btn.mint {
+      background: var(--mint);
+      color: #1d3b28;
+    }
+
+    .action-btn.secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .action-btn:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
-    }
-
-    .balance-top {
+    .inline-add-row {
       display: flex;
-      justify-content: space-between;
+      gap: 8px;
       align-items: center;
-      gap: 12px;
     }
 
-    .balance-amount {
-      font-size: 2rem;
-      font-weight: 700;
-      margin: 6px 0 10px;
-    }
-
-    .cat-mascot {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      object-fit: cover;
-      background: var(--accent-soft);
+    .small-mint-btn {
+      border: 1.5px solid var(--text);
+      background: var(--mint);
+      color: #1d3b28;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      white-space: nowrap;
       cursor: pointer;
     }
 
-    .stats-row {
+    /* Balance & Home View */
+    .balance-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .balance-value {
+      font-size: 2.1rem;
+      font-weight: 800;
+      margin: 4px 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .mascot-big {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      object-fit: contain;
+      background: var(--subcard);
+      padding: 6px;
+      cursor: pointer;
+    }
+
+    .mini-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      font-size: 0.9rem;
     }
 
-    .stat-box {
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 10px 12px;
+    .mini-stat {
+      background: var(--subcard);
+      border-radius: 18px;
+      padding: 10px 14px;
     }
 
-    .stat-box .inc { color: var(--income); font-weight: 700; }
-    .stat-box .exp { color: var(--expense); font-weight: 700; }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .form-grid .full { grid-column: 1 / -1; }
-
-    label {
+    .mini-stat span {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 4px;
+      font-weight: 700;
     }
 
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.95rem;
+    .mini-stat strong {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .form-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .tx-list {
@@ -218,183 +446,266 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .tx-item {
+    .tx-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
       background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 14px;
     }
 
-    .tx-meta {
-      font-size: 0.78rem;
+    .tx-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tx-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .tx-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .tx-sub {
+      font-size: 0.76rem;
       color: var(--muted);
+      margin-top: 2px;
     }
 
-    .tx-right {
+    .tx-amt {
+      font-weight: 800;
+      font-size: 0.95rem;
       display: flex;
       align-items: center;
       gap: 8px;
-      font-weight: 700;
     }
 
-    .tx-right.inc { color: var(--income); }
-    .tx-right.exp { color: var(--expense); }
-
-    .del-btn {
-      padding: 4px 8px;
-      font-size: 0.75rem;
-      border-radius: 8px;
-    }
-
-    .section-title {
-      margin: 0 0 10px;
-      font-size: 1rem;
-    }
-
-    .sync-status {
-      font-size: 0.85rem;
+    .tx-del {
+      border: none;
+      background: transparent;
       color: var(--muted);
-      margin: 8px 0 12px;
-      line-height: 1.45;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 4px;
     }
 
-    .sync-btns {
-      display: flex;
-      flex-wrap: wrap;
+    .sync-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
+      margin-top: 10px;
     }
-
-    .hidden { display: none; }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(20px + env(safe-area-inset-bottom));
+      bottom: calc(22px + env(safe-area-inset-bottom));
       transform: translateX(-50%);
       background: var(--text);
-      color: var(--card);
-      padding: 10px 16px;
+      color: #fff;
+      padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.88rem;
-      z-index: 99;
+      font-size: 0.85rem;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
+      z-index: 100;
     }
 
-    .toast.show { opacity: 1; }
+    .toast.show {
+      opacity: 1;
+    }
   </style>
 </head>
 <body data-theme="calico">
-  <div class="app">
-    <header>
-      <div class="brand">
-        <img id="headerCat" src="cat-coin.png" alt="Calico Cat" />
-        <div>
-          <h1 id="appTitle">Calico Tally</h1>
-          <p id="appSubtitle">三花貓記帳本</p>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button id="langBtn" type="button">EN</button>
-        <button id="settingsToggleBtn" type="button">⚙️</button>
-      </div>
-    </header>
+  <div class="container">
 
-    <section class="card">
-      <div class="balance-top">
-        <div>
-          <div id="balanceLabel" style="font-size:0.85rem;color:var(--muted);">目前結餘</div>
-          <div id="balanceAmount" class="balance-amount">$0</div>
+    <!-- ==================== HOME VIEW ==================== -->
+    <div id="homeView">
+      <div class="top-bar">
+        <div class="title-group">
+          <img id="homeCatIcon" class="header-cat" src="cat-coin.png" alt="Calico Cat" />
+          <div>
+            <h1 class="page-title">Calico Tally</h1>
+            <p id="homeSubtitle" class="page-subtitle">Make every coin count.</p>
+          </div>
         </div>
-        <img id="mascotCat" class="cat-mascot" src="cat-happy.png" alt="Cat Mascot" />
-      </div>
-      <div class="stats-row">
-        <div class="stat-box">
-          <div id="incomeLabel" style="font-size:0.8rem;color:var(--muted);">總收入</div>
-          <div id="totalIncome" class="inc">$0</div>
-        </div>
-        <div class="stat-box">
-          <div id="expenseLabel" style="font-size:0.8rem;color:var(--muted);">總支出</div>
-          <div id="totalExpense" class="exp">$0</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="langToggleBtn" class="pill-btn" type="button">繁中</button>
+          <button id="openSettingsBtn" class="circle-btn" type="button" aria-label="Settings">⚙️</button>
         </div>
       </div>
-    </section>
 
-    <section id="settingsPanel" class="card hidden">
-      <h2 id="settingsTitle" class="section-title">設定與雲端同步</h2>
+      <!-- Balance Card -->
+      <section class="cute-card">
+        <div class="balance-hero">
+          <div>
+            <div id="lblBalance" style="font-size:0.85rem;color:var(--muted);font-weight:700;">Current Balance</div>
+            <div id="balanceDisplay" class="balance-value">$0</div>
+          </div>
+          <img id="mascotImg" class="mascot-big" src="cat-happy.png" alt="Cat Mascot" />
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <span id="lblTotalIncome">Income</span>
+            <strong id="incomeDisplay" style="color:var(--income);">$0</strong>
+          </div>
+          <div class="mini-stat">
+            <span id="lblTotalExpense">Expense</span>
+            <strong id="expenseDisplay" style="color:var(--expense);">$0</strong>
+          </div>
+        </div>
+      </section>
 
-      <div class="form-grid" style="margin-bottom:14px;">
-        <div>
-          <label id="themeLabel" for="themeSelect">主題配色</label>
-          <select id="themeSelect">
-            <option value="calico">Calico 三花貓</option>
-            <option value="matcha">Matcha 抹茶</option>
-            <option value="berry">Berry 莓果</option>
-            <option value="sky">Sky 天空藍</option>
-            <option value="lavender">Lavender 薰衣草</option>
+      <!-- Quick Log Card -->
+      <section class="cute-card">
+        <div class="card-header">
+          <h2 id="lblLogRecord" class="card-title">Log a Record</h2>
+        </div>
+
+        <div class="segment-wrap">
+          <button id="logExpenseTab" class="segment-btn active-expense" type="button">↗ Expense</button>
+          <button id="logIncomeTab" class="segment-btn" type="button">↙ Income</button>
+        </div>
+
+        <div id="logCategoryPills" class="tag-cloud"></div>
+
+        <div class="form-2col">
+          <input id="logAmount" class="cute-input" type="number" step="0.01" min="0.01" placeholder="Amount (0.00)" />
+          <input id="logDate" class="cute-input" type="date" />
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <div id="lblSelectPay" style="font-size:0.8rem;color:var(--muted);font-weight:700;margin:0 0 6px 6px;">Payment Method</div>
+          <div id="logPaymentPills" class="tag-cloud" style="margin-bottom:0;"></div>
+        </div>
+
+        <input id="logNote" class="cute-input" type="text" placeholder="Note (optional)" />
+
+        <button id="saveRecordBtn" class="action-btn" type="button">Save Record</button>
+      </section>
+
+      <!-- Recent Records Card -->
+      <section class="cute-card">
+        <div class="card-header">
+          <h2 id="lblHistory" class="card-title">Recent Records</h2>
+          <span id="recordCountBadge" class="count-badge">0 records</span>
+        </div>
+        <ul id="txList" class="tx-list"></ul>
+      </section>
+    </div>
+
+    <!-- ==================== SETTINGS VIEW ==================== -->
+    <div id="settingsView" class="hidden">
+      <div class="top-bar">
+        <div class="title-group">
+          <button id="backHomeBtn" class="circle-btn" type="button" aria-label="Back">‹</button>
+          <div>
+            <h1 id="lblSettingsTitle" class="page-title">Settings</h1>
+            <p id="lblSettingsSub" class="page-subtitle">Make Calico Tally yours.</p>
+          </div>
+        </div>
+        <img id="settingsCatImg" class="header-cat" src="cat-happy.png" alt="Happy Cat" />
+      </div>
+
+      <!-- Manage Categories Card -->
+      <section class="cute-card">
+        <div class="card-header">
+          <h2 id="lblManageCat" class="card-title">Manage Categories</h2>
+          <span id="catCountBadge" class="count-badge">8 categories</span>
+        </div>
+
+        <div class="segment-wrap">
+          <button id="setExpenseTab" class="segment-btn active-expense" type="button">↗ Expense</button>
+          <button id="setIncomeTab" class="segment-btn" type="button">↙ Income</button>
+        </div>
+
+        <div id="settingsCatPills" class="tag-cloud"></div>
+
+        <div class="sub-box">
+          <h3 id="lblAddNewCat" class="sub-box-title">+ Add New Category</h3>
+          <input id="newCatName" class="cute-input" type="text" placeholder="Category name" />
+
+          <div class="picker-row">
+            <span id="lblIcon" class="picker-label">Icon</span>
+            <div id="iconPicker" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+          </div>
+
+          <div class="picker-row">
+            <span id="lblColor" class="picker-label">Color</span>
+            <div id="colorPicker" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+          </div>
+
+          <button id="addCategoryBtn" class="action-btn" type="button">Add Category</button>
+        </div>
+      </section>
+
+      <!-- Payment Methods Card -->
+      <section class="cute-card">
+        <div class="card-header" style="margin-bottom:4px;">
+          <h2 id="lblPayMethods" class="card-title">Payment Methods</h2>
+        </div>
+        <p id="lblPaySub" class="page-subtitle" style="margin-bottom:14px;">Choose which tags appear when you log a record.</p>
+
+        <div id="settingsPayPills" class="tag-cloud"></div>
+
+        <div class="inline-add-row">
+          <input id="newPayName" class="cute-input" type="text" placeholder="New payment method" />
+          <button id="addPayBtn" class="small-mint-btn" type="button">+ Add</button>
+        </div>
+      </section>
+
+      <!-- Theme & Currency Card -->
+      <section class="cute-card">
+        <div class="card-header">
+          <h2 id="lblAppearance" class="card-title">Theme & Currency</h2>
+        </div>
+        <div class="form-2col" style="margin-bottom:0;">
+          <select id="themeSelect" class="cute-select">
+            <option value="calico">Calico Cream</option>
+            <option value="matcha">Matcha Milk</option>
+            <option value="berry">Berry Tart</option>
+            <option value="sky">Sky Breeze</option>
+            <option value="lavender">Lavender Mist</option>
           </select>
+          <input id="currencyInput" class="cute-input" type="text" maxlength="5" placeholder="$" />
         </div>
-        <div>
-          <label id="currencyLabel" for="currencyInput">幣別符號</label>
-          <input id="currencyInput" type="text" maxlength="5" value="$" />
-        </div>
-      </div>
+      </section>
 
-      <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;" />
+      <!-- Google Account & Cloud Sync Card -->
+      <section class="cute-card">
+        <div class="card-header">
+          <h2 id="lblCloudTitle" class="card-title">Google Account & Cloud Sync</h2>
+        </div>
+        <p id="cloudStatusText" class="page-subtitle" style="margin-bottom:12px;">Not signed in (saved on this iPhone).</p>
 
-      <h3 id="cloudTitle" class="section-title">Google 帳號與雲端同步</h3>
-      <div id="syncStatus" class="sync-status">尚未登入 Google 帳號</div>
-      <div class="sync-btns">
-        <button id="googleSignInBtn" class="primary" type="button">使用 Google 登入</button>
-        <button id="googleSignOutBtn" class="hidden" type="button">登出</button>
-        <button id="uploadCloudBtn" type="button" disabled>☁️ 上傳同步</button>
-        <button id="downloadCloudBtn" type="button" disabled>⬇️ 雲端還原</button>
-      </div>
-    </section>
+        <button id="googleLoginBtn" class="action-btn" style="margin-top:0;" type="button">Sign in with Google</button>
+        <button id="googleLogoutBtn" class="action-btn secondary hidden" style="margin-top:0;" type="button">Sign out</button>
 
-    <section class="card">
-      <h2 id="addTxTitle" class="section-title">新增紀錄</h2>
-      <form id="txForm" class="form-grid">
-        <div>
-          <label id="typeLabel" for="txType">類型</label>
-          <select id="txType">
-            <option value="expense">支出</option>
-            <option value="income">收入</option>
-          </select>
+        <div class="sync-grid">
+          <button id="cloudUploadBtn" class="action-btn mint" style="margin-top:0;" type="button" disabled>☁️ Upload Sync</button>
+          <button id="cloudRestoreBtn" class="action-btn secondary" style="margin-top:0;" type="button" disabled>⬇️ Restore Cloud</button>
         </div>
-        <div>
-          <label id="amountLabel" for="txAmount">金額</label>
-          <input id="txAmount" type="number" step="0.01" min="0.01" placeholder="0.00" required />
-        </div>
-        <div>
-          <label id="categoryLabel" for="txCategory">分類</label>
-          <input id="txCategory" type="text" placeholder="餐飲 / 交通 / 薪水" required />
-        </div>
-        <div>
-          <label id="dateLabel" for="txDate">日期</label>
-          <input id="txDate" type="date" required />
-        </div>
-        <div class="full">
-          <label id="noteLabel" for="txNote">備註</label>
-          <input id="txNote" type="text" placeholder="可選填" />
-        </div>
-        <div class="full">
-          <button id="submitTxBtn" class="primary" type="submit" style="width:100%;">新增一筆</button>
-        </div>
-      </form>
-    </section>
+      </section>
+    </div>
 
-    <section class="card">
-      <h2 id="historyTitle" class="section-title">收支明細</h2>
-      <ul id="txList" class="tx-list"></ul>
-    </section>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -430,105 +741,168 @@
     const provider = new GoogleAuthProvider();
     const db = getFirestore(app);
 
-    const STORAGE_KEY = "calico_tally_state_v1";
+    const STORAGE_KEY = "calico_tally_cute_v2";
+
+    const PASTEL_COLORS = ["#f7c5b8", "#b8e3c8", "#f9d6dc", "#f7e1a8", "#dfd4f2"];
+    const ICON_OPTIONS = ["🐾", "🐱", "🐟", "☕", "🛍️", "🚃", "🧾", "💰"];
+
+    const DEFAULT_CATEGORIES = [
+      { id: "c1", type: "expense", name: "Food", icon: "🐟", color: "#f7c5b8" },
+      { id: "c2", type: "expense", name: "Transport", icon: "🚃", color: "#dfd4f2" },
+      { id: "c3", type: "expense", name: "Fun", icon: "🐱", color: "#f9d6dc" },
+      { id: "c4", type: "expense", name: "Shopping", icon: "🛍️", color: "#f7e1a8" },
+      { id: "c5", type: "expense", name: "Travel", icon: "🧳", color: "#cde3d6" },
+      { id: "c6", type: "expense", name: "Bills", icon: "🧾", color: "#b8e3c8" },
+      { id: "c7", type: "expense", name: "Cafe", icon: "☕", color: "#f3e3d3" },
+      { id: "c8", type: "expense", name: "Other", icon: "🐾", color: "#f7e1a8" },
+      { id: "c9", type: "income", name: "Salary", icon: "💰", color: "#b8e3c8" },
+      { id: "c10", type: "income", name: "Bonus", icon: "🐱", color: "#f7e1a8" },
+      { id: "c11", type: "income", name: "Gift", icon: "🐾", color: "#f9d6dc" }
+    ];
+
+    const DEFAULT_PAYMENTS = [
+      { id: "p1", name: "Octopus", icon: "💳", color: "#f7c5b8" },
+      { id: "p2", name: "Card", icon: "💳", color: "#dfd4f2" },
+      { id: "p3", name: "Cash", icon: "💵", color: "#f7e1a8" },
+      { id: "p4", name: "PayMe", icon: "🤍", color: "#f9d6dc" },
+      { id: "p5", name: "FPS", icon: "⇄", color: "#b8e3c8" }
+    ];
 
     const i18n = {
-      "zh-Hant": {
-        subtitle: "三花貓記帳本",
-        balance: "目前結餘",
-        income: "總收入",
-        expense: "總支出",
-        settingsTitle: "設定與雲端同步",
-        theme: "主題配色",
-        currency: "幣別符號",
-        cloudTitle: "Google 帳號與雲端同步",
-        notSignedIn: "尚未登入 Google 帳號（目前僅儲存在本機）",
-        signedInAs: (email) => `已登入：${email}`,
-        signIn: "使用 Google 登入",
-        signOut: "登出",
-        upload: "☁️ 上傳同步",
-        download: "⬇️ 雲端還原",
-        addTxTitle: "新增紀錄",
-        type: "類型",
-        expenseOpt: "支出",
-        incomeOpt: "收入",
-        amount: "金額",
-        category: "分類",
-        date: "日期",
-        note: "備註",
-        notePlaceholder: "可選填",
-        submit: "新增一筆",
-        historyTitle: "收支明細",
-        empty: "目前還沒有紀錄，快來記第一筆吧！",
-        delete: "刪除",
-        saved: "已新增紀錄",
-        deleted: "已刪除紀錄",
-        uploaded: "已同步至雲端",
-        downloaded: "已從雲端還原資料",
-        noCloudData: "雲端尚無備份資料",
-        authError: "Google 登入失敗，請確認 Firebase 已開啟 Google 登入"
-      },
-      "en": {
-        subtitle: "Calico Cat Expense & Income Tracker",
+      en: {
+        homeSubtitle: "Make every coin count.",
+        langBtn: "繁中",
         balance: "Current Balance",
-        income: "Total Income",
-        expense: "Total Expense",
-        settingsTitle: "Settings & Cloud Sync",
-        theme: "Theme",
-        currency: "Currency Symbol",
+        income: "Income",
+        expense: "Expense",
+        logRecord: "Log a Record",
+        expTab: "↗ Expense",
+        incTab: "↙ Income",
+        amountPh: "Amount (0.00)",
+        payMethod: "Payment Method",
+        notePh: "Note (optional)",
+        saveRecord: "Save Record",
+        recentRecords: "Recent Records",
+        recordsCount: (n) => `${n} records`,
+        emptyTx: "No records yet. Tap Save Record above!",
+        settingsTitle: "Settings",
+        settingsSub: "Make Calico Tally yours.",
+        manageCat: "Manage Categories",
+        catCount: (n) => `${n} categories`,
+        addNewCat: "+ Add New Category",
+        catNamePh: "Category name",
+        icon: "Icon",
+        color: "Color",
+        addCatBtn: "Add Category",
+        payMethods: "Payment Methods",
+        paySub: "Choose which tags appear when you log a record.",
+        newPayPh: "New payment method",
+        addBtn: "+ Add",
+        appearance: "Theme & Currency",
         cloudTitle: "Google Account & Cloud Sync",
-        notSignedIn: "Not signed in (saved locally on this device)",
-        signedInAs: (email) => `Signed in: ${email}`,
+        notSignedIn: "Not signed in (saved locally).",
+        signedInAs: (mail) => `Signed in as ${mail}`,
         signIn: "Sign in with Google",
         signOut: "Sign out",
         upload: "☁️ Upload Sync",
-        download: "⬇️ Restore Cloud",
-        addTxTitle: "Add Entry",
-        type: "Type",
-        expenseOpt: "Expense",
-        incomeOpt: "Income",
-        amount: "Amount",
-        category: "Category",
-        date: "Date",
-        note: "Note",
-        notePlaceholder: "Optional",
-        submit: "Add Entry",
-        historyTitle: "Transactions",
-        empty: "No entries yet. Add your first one!",
-        delete: "Delete",
-        saved: "Entry added",
-        deleted: "Entry deleted",
-        uploaded: "Synced to cloud",
-        downloaded: "Restored from cloud",
-        noCloudData: "No cloud backup found yet",
-        authError: "Google sign-in failed. Check Firebase Google Auth."
+        restore: "⬇️ Restore Cloud",
+        toastSaved: "Record saved! 🐾",
+        toastDeleted: "Record deleted",
+        toastUploaded: "Synced to cloud! ☁️",
+        toastRestored: "Restored from cloud! ✨",
+        toastNoBackup: "No cloud backup found yet",
+        toastAuthErr: "Google sign-in failed"
+      },
+      "zh-Hant": {
+        homeSubtitle: "三花貓陪你記下每一筆",
+        langBtn: "EN",
+        balance: "目前結餘",
+        income: "總收入",
+        expense: "總支出",
+        logRecord: "新增記帳",
+        expTab: "↗ 支出",
+        incTab: "↙ 收入",
+        amountPh: "金額 (0.00)",
+        payMethod: "付款方式",
+        notePh: "備註（選填）",
+        saveRecord: "儲存紀錄",
+        recentRecords: "近期明細",
+        recordsCount: (n) => `${n} 筆紀錄`,
+        emptyTx: "還沒有紀錄，快來記下第一筆吧！",
+        settingsTitle: "設定",
+        settingsSub: "打造專屬你的 Calico Tally",
+        manageCat: "管理分類",
+        catCount: (n) => `${n} 個分類`,
+        addNewCat: "+ 新增分類",
+        catNamePh: "分類名稱",
+        icon: "圖示",
+        color: "顏色",
+        addCatBtn: "新增分類",
+        payMethods: "付款方式",
+        paySub: "選擇記帳時顯示的付款標籤。",
+        newPayPh: "新增付款方式",
+        addBtn: "+ 新增",
+        appearance: "主題與幣別",
+        cloudTitle: "Google 帳號與雲端同步",
+        notSignedIn: "尚未登入（目前儲存在本機）",
+        signedInAs: (mail) => `已登入：${mail}`,
+        signIn: "使用 Google 登入",
+        signOut: "登出",
+        upload: "☁️ 上傳同步",
+        restore: "⬇️ 雲端還原",
+        toastSaved: "已儲存紀錄！🐾",
+        toastDeleted: "已刪除紀錄",
+        toastUploaded: "已同步至雲端！☁️",
+        toastRestored: "已從雲端還原！✨",
+        toastNoBackup: "雲端尚無備份資料",
+        toastAuthErr: "Google 登入失敗"
       }
-    };
-
-    const defaultState = {
-      lang: "zh-Hant",
-      theme: "calico",
-      currency: "$",
-      transactions: []
     };
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { ...defaultState };
+        if (!raw) {
+          return {
+            lang: "en",
+            theme: "calico",
+            currency: "$",
+            categories: DEFAULT_CATEGORIES,
+            payments: DEFAULT_PAYMENTS,
+            transactions: []
+          };
+        }
         const parsed = JSON.parse(raw);
         return {
-          ...defaultState,
-          ...parsed,
+          lang: parsed.lang || "en",
+          theme: parsed.theme || "calico",
+          currency: parsed.currency || "$",
+          categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : DEFAULT_CATEGORIES,
+          payments: Array.isArray(parsed.payments) && parsed.payments.length ? parsed.payments : DEFAULT_PAYMENTS,
           transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
         };
       } catch {
-        return { ...defaultState };
+        return {
+          lang: "en",
+          theme: "calico",
+          currency: "$",
+          categories: DEFAULT_CATEGORIES,
+          payments: DEFAULT_PAYMENTS,
+          transactions: []
+        };
       }
     }
 
     let state = loadState();
     let currentUser = null;
+
+    // UI transient selections
+    let logType = "expense";
+    let selectedLogCatId = null;
+    let selectedLogPayId = null;
+    let settingsCatType = "expense";
+    let newCatIcon = ICON_OPTIONS[0];
+    let newCatColor = PASTEL_COLORS[0];
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -538,243 +912,455 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.classList.remove("show"), 2200);
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
-    function formatMoney(num) {
-      const abs = Math.abs(Number(num) || 0).toLocaleString(undefined, {
-        minimumFractionDigits: Number.isInteger(num) ? 0 : 2,
+    function fmtMoney(n) {
+      const val = Number(n) || 0;
+      const abs = Math.abs(val).toLocaleString(undefined, {
+        minimumFractionDigits: Number.isInteger(val) ? 0 : 2,
         maximumFractionDigits: 2
       });
-      return `${num < 0 ? "-" : ""}${state.currency}${abs}`;
+      return `${val < 0 ? "-" : ""}${state.currency}${abs}`;
     }
 
-    function render() {
-      const t = i18n[state.lang] || i18n["zh-Hant"];
+    function renderAll() {
+      const t = i18n[state.lang] || i18n.en;
       document.documentElement.lang = state.lang;
       document.body.dataset.theme = state.theme;
-      document.getElementById("langBtn").textContent = state.lang === "zh-Hant" ? "EN" : "繁中";
 
-      document.getElementById("appSubtitle").textContent = t.subtitle;
-      document.getElementById("balanceLabel").textContent = t.balance;
-      document.getElementById("incomeLabel").textContent = t.income;
-      document.getElementById("expenseLabel").textContent = t.expense;
-      document.getElementById("settingsTitle").textContent = t.settingsTitle;
-      document.getElementById("themeLabel").textContent = t.theme;
-      document.getElementById("currencyLabel").textContent = t.currency;
-      document.getElementById("cloudTitle").textContent = t.cloudTitle;
-      document.getElementById("googleSignInBtn").textContent = t.signIn;
-      document.getElementById("googleSignOutBtn").textContent = t.signOut;
-      document.getElementById("uploadCloudBtn").textContent = t.upload;
-      document.getElementById("downloadCloudBtn").textContent = t.download;
-      document.getElementById("addTxTitle").textContent = t.addTxTitle;
-      document.getElementById("typeLabel").textContent = t.type;
-      document.getElementById("txType").options[0].text = t.expenseOpt;
-      document.getElementById("txType").options[1].text = t.incomeOpt;
-      document.getElementById("amountLabel").textContent = t.amount;
-      document.getElementById("categoryLabel").textContent = t.category;
-      document.getElementById("dateLabel").textContent = t.date;
-      document.getElementById("noteLabel").textContent = t.note;
-      document.getElementById("txNote").placeholder = t.notePlaceholder;
-      document.getElementById("submitTxBtn").textContent = t.submit;
-      document.getElementById("historyTitle").textContent = t.historyTitle;
+      // Texts
+      document.getElementById("homeSubtitle").textContent = t.homeSubtitle;
+      document.getElementById("langToggleBtn").textContent = t.langBtn;
+      document.getElementById("lblBalance").textContent = t.balance;
+      document.getElementById("lblTotalIncome").textContent = t.income;
+      document.getElementById("lblTotalExpense").textContent = t.expense;
+      document.getElementById("lblLogRecord").textContent = t.logRecord;
+      document.getElementById("logExpenseTab").textContent = t.expTab;
+      document.getElementById("logIncomeTab").textContent = t.incTab;
+      document.getElementById("logAmount").placeholder = t.amountPh;
+      document.getElementById("lblSelectPay").textContent = t.payMethod;
+      document.getElementById("logNote").placeholder = t.notePh;
+      document.getElementById("saveRecordBtn").textContent = t.saveRecord;
+      document.getElementById("lblHistory").textContent = t.recentRecords;
+      document.getElementById("recordCountBadge").textContent = t.recordsCount(state.transactions.length);
+
+      document.getElementById("lblSettingsTitle").textContent = t.settingsTitle;
+      document.getElementById("lblSettingsSub").textContent = t.settingsSub;
+      document.getElementById("lblManageCat").textContent = t.manageCat;
+      document.getElementById("setExpenseTab").textContent = t.expTab;
+      document.getElementById("setIncomeTab").textContent = t.incTab;
+      document.getElementById("lblAddNewCat").textContent = t.addNewCat;
+      document.getElementById("newCatName").placeholder = t.catNamePh;
+      document.getElementById("lblIcon").textContent = t.icon;
+      document.getElementById("lblColor").textContent = t.color;
+      document.getElementById("addCategoryBtn").textContent = t.addCatBtn;
+      document.getElementById("lblPayMethods").textContent = t.payMethods;
+      document.getElementById("lblPaySub").textContent = t.paySub;
+      document.getElementById("newPayName").placeholder = t.newPayPh;
+      document.getElementById("addPayBtn").textContent = t.addBtn;
+      document.getElementById("lblAppearance").textContent = t.appearance;
+      document.getElementById("lblCloudTitle").textContent = t.cloudTitle;
+      document.getElementById("googleLoginBtn").textContent = t.signIn;
+      document.getElementById("googleLogoutBtn").textContent = t.signOut;
+      document.getElementById("cloudUploadBtn").textContent = t.upload;
+      document.getElementById("cloudRestoreBtn").textContent = t.restore;
 
       document.getElementById("themeSelect").value = state.theme;
       document.getElementById("currencyInput").value = state.currency;
 
+      // Balance math
       let inc = 0;
       let exp = 0;
-      for (const item of state.transactions) {
-        if (item.type === "income") inc += Number(item.amount) || 0;
-        else exp += Number(item.amount) || 0;
+      for (const tx of state.transactions) {
+        if (tx.type === "income") inc += Number(tx.amount) || 0;
+        else exp += Number(tx.amount) || 0;
       }
       const bal = inc - exp;
+      document.getElementById("balanceDisplay").textContent = fmtMoney(bal);
+      document.getElementById("incomeDisplay").textContent = fmtMoney(inc);
+      document.getElementById("expenseDisplay").textContent = fmtMoney(exp);
+      document.getElementById("mascotImg").src = bal < 0 ? "cat-sleep.png" : "cat-happy.png";
 
-      document.getElementById("balanceAmount").textContent = formatMoney(bal);
-      document.getElementById("totalIncome").textContent = formatMoney(inc);
-      document.getElementById("totalExpense").textContent = formatMoney(exp);
+      // Home Log Tabs
+      document.getElementById("logExpenseTab").className = `segment-btn ${logType === "expense" ? "active-expense" : ""}`;
+      document.getElementById("logIncomeTab").className = `segment-btn ${logType === "income" ? "active-income" : ""}`;
 
-      const mascot = document.getElementById("mascotCat");
-      mascot.src = bal < 0 ? "cat-sleep.png" : "cat-happy.png";
+      // Home Category Pills
+      const logCats = state.categories.filter((c) => c.type === logType);
+      if (!logCats.some((c) => c.id === selectedLogCatId)) {
+        selectedLogCatId = logCats[0]?.id || null;
+      }
+      const logCatWrap = document.getElementById("logCategoryPills");
+      logCatWrap.innerHTML = "";
+      for (const c of logCats) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `tag-pill ${c.id === selectedLogCatId ? "selected" : ""}`;
+        btn.style.background = c.color;
+        btn.textContent = `${c.icon} ${c.name}`;
+        btn.onclick = () => {
+          selectedLogCatId = c.id;
+          renderAll();
+        };
+        logCatWrap.appendChild(btn);
+      }
 
-      const listEl = document.getElementById("txList");
-      listEl.innerHTML = "";
+      // Home Payment Pills
+      if (!state.payments.some((p) => p.id === selectedLogPayId)) {
+        selectedLogPayId = state.payments[0]?.id || null;
+      }
+      const logPayWrap = document.getElementById("logPaymentPills");
+      logPayWrap.innerHTML = "";
+      for (const p of state.payments) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `tag-pill ${p.id === selectedLogPayId ? "selected" : ""}`;
+        btn.style.background = p.color;
+        btn.textContent = `${p.icon} ${p.name}`;
+        btn.onclick = () => {
+          selectedLogPayId = p.id;
+          renderAll();
+        };
+        logPayWrap.appendChild(btn);
+      }
+
+      // Transaction History
+      const txList = document.getElementById("txList");
+      txList.innerHTML = "";
       if (!state.transactions.length) {
         const li = document.createElement("li");
-        li.className = "tx-meta";
-        li.textContent = t.empty;
-        listEl.appendChild(li);
+        li.className = "page-subtitle";
+        li.textContent = t.emptyTx;
+        txList.appendChild(li);
       } else {
-        for (const item of state.transactions) {
+        for (const tx of state.transactions) {
           const li = document.createElement("li");
-          li.className = "tx-item";
+          li.className = "tx-row";
 
           const left = document.createElement("div");
-          const titleDiv = document.createElement("div");
-          titleDiv.textContent = item.category + (item.note ? ` · ${item.note}` : "");
-          const metaDiv = document.createElement("div");
-          metaDiv.className = "tx-meta";
-          metaDiv.textContent = item.date;
-          left.append(titleDiv, metaDiv);
+          left.className = "tx-main";
+
+          const badge = document.createElement("div");
+          badge.className = "tx-badge";
+          badge.style.background = tx.catColor || "#f7c5b8";
+          badge.textContent = tx.catIcon || "🐾";
+
+          const info = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "tx-title";
+          title.textContent = tx.catName + (tx.note ? ` · ${tx.note}` : "");
+
+          const sub = document.createElement("div");
+          sub.className = "tx-sub";
+          sub.textContent = `${tx.date}${tx.payName ? ` · ${tx.payName}` : ""}`;
+
+          info.append(title, sub);
+          left.append(badge, info);
 
           const right = document.createElement("div");
-          right.className = `tx-right ${item.type === "income" ? "inc" : "exp"}`;
-          const amtSpan = document.createElement("span");
-          amtSpan.textContent = `${item.type === "income" ? "+" : "-"}${formatMoney(item.amount)}`;
+          right.className = "tx-amt";
+          right.style.color = tx.type === "income" ? "var(--income)" : "var(--expense)";
 
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "del-btn";
-          delBtn.textContent = t.delete;
-          delBtn.addEventListener("click", () => {
-            state.transactions = state.transactions.filter((x) => x.id !== item.id);
+          const amtText = document.createElement("span");
+          amtText.textContent = `${tx.type === "income" ? "+" : "-"}${fmtMoney(tx.amount)}`;
+
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "tx-del";
+          del.textContent = "✕";
+          del.onclick = () => {
+            state.transactions = state.transactions.filter((x) => x.id !== tx.id);
             saveState();
-            render();
-            showToast(t.deleted);
-          });
+            renderAll();
+            showToast(t.toastDeleted);
+          };
 
-          right.append(amtSpan, delBtn);
+          right.append(amtText, del);
           li.append(left, right);
-          listEl.appendChild(li);
+          txList.appendChild(li);
         }
       }
 
-      const syncStatus = document.getElementById("syncStatus");
-      const signInBtn = document.getElementById("googleSignInBtn");
-      const signOutBtn = document.getElementById("googleSignOutBtn");
-      const uploadBtn = document.getElementById("uploadCloudBtn");
-      const downloadBtn = document.getElementById("downloadCloudBtn");
+      // Settings Category Tabs & List
+      document.getElementById("setExpenseTab").className = `segment-btn ${settingsCatType === "expense" ? "active-expense" : ""}`;
+      document.getElementById("setIncomeTab").className = `segment-btn ${settingsCatType === "income" ? "active-income" : ""}`;
+
+      const filteredSetCats = state.categories.filter((c) => c.type === settingsCatType);
+      document.getElementById("catCountBadge").textContent = t.catCount(filteredSetCats.length);
+
+      const setCatWrap = document.getElementById("settingsCatPills");
+      setCatWrap.innerHTML = "";
+      for (const c of filteredSetCats) {
+        const pill = document.createElement("div");
+        pill.className = "tag-pill";
+        pill.style.background = c.color;
+        pill.innerHTML = `<span>${c.icon} ${c.name}</span>`;
+        if (filteredSetCats.length > 1) {
+          const x = document.createElement("span");
+          x.className = "tag-close";
+          x.textContent = "×";
+          x.onclick = () => {
+            state.categories = state.categories.filter((item) => item.id !== c.id);
+            saveState();
+            renderAll();
+          };
+          pill.appendChild(x);
+        }
+        setCatWrap.appendChild(pill);
+      }
+
+      // Icon & Color Pickers
+      const iconPicker = document.getElementById("iconPicker");
+      iconPicker.innerHTML = "";
+      for (const ic of ICON_OPTIONS) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `icon-choice ${newCatIcon === ic ? "active" : ""}`;
+        b.textContent = ic;
+        b.onclick = () => {
+          newCatIcon = ic;
+          renderAll();
+        };
+        iconPicker.appendChild(b);
+      }
+
+      const colorPicker = document.getElementById("colorPicker");
+      colorPicker.innerHTML = "";
+      for (const col of PASTEL_COLORS) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `color-choice ${newCatColor === col ? "active" : ""}`;
+        b.style.background = col;
+        b.textContent = newCatColor === col ? "✓" : "";
+        b.onclick = () => {
+          newCatColor = col;
+          renderAll();
+        };
+        colorPicker.appendChild(b);
+      }
+
+      // Settings Payment Pills
+      const setPayWrap = document.getElementById("settingsPayPills");
+      setPayWrap.innerHTML = "";
+      for (const p of state.payments) {
+        const pill = document.createElement("div");
+        pill.className = "tag-pill";
+        pill.style.background = p.color;
+        pill.innerHTML = `<span>${p.icon} ${p.name}</span>`;
+        if (state.payments.length > 1) {
+          const x = document.createElement("span");
+          x.className = "tag-close";
+          x.textContent = "×";
+          x.onclick = () => {
+            state.payments = state.payments.filter((item) => item.id !== p.id);
+            saveState();
+            renderAll();
+          };
+          pill.appendChild(x);
+        }
+        setPayWrap.appendChild(pill);
+      }
+
+      // Cloud Auth UI
+      const statusEl = document.getElementById("cloudStatusText");
+      const loginBtn = document.getElementById("googleLoginBtn");
+      const logoutBtn = document.getElementById("googleLogoutBtn");
+      const upBtn = document.getElementById("cloudUploadBtn");
+      const downBtn = document.getElementById("cloudRestoreBtn");
 
       if (currentUser) {
-        syncStatus.textContent = t.signedInAs(currentUser.email || currentUser.displayName || currentUser.uid);
-        signInBtn.classList.add("hidden");
-        signOutBtn.classList.remove("hidden");
-        uploadBtn.disabled = false;
-        downloadBtn.disabled = false;
+        statusEl.textContent = t.signedInAs(currentUser.email || currentUser.displayName || currentUser.uid);
+        loginBtn.classList.add("hidden");
+        logoutBtn.classList.remove("hidden");
+        upBtn.disabled = false;
+        downBtn.disabled = false;
       } else {
-        syncStatus.textContent = t.notSignedIn;
-        signInBtn.classList.remove("hidden");
-        signOutBtn.classList.add("hidden");
-        uploadBtn.disabled = true;
-        downloadBtn.disabled = true;
+        statusEl.textContent = t.notSignedIn;
+        loginBtn.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
+        upBtn.disabled = true;
+        downBtn.disabled = true;
       }
     }
 
-    document.getElementById("txDate").valueAsDate = new Date();
+    // Initialize today's date
+    document.getElementById("logDate").valueAsDate = new Date();
 
-    document.getElementById("langBtn").addEventListener("click", () => {
-      state.lang = state.lang === "zh-Hant" ? "en" : "zh-Hant";
+    // View Switching
+    document.getElementById("openSettingsBtn").onclick = () => {
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("settingsView").classList.remove("hidden");
+      window.scrollTo(0, 0);
+    };
+
+    document.getElementById("backHomeBtn").onclick = () => {
+      document.getElementById("settingsView").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+      window.scrollTo(0, 0);
+    };
+
+    // Language & Theme
+    document.getElementById("langToggleBtn").onclick = () => {
+      state.lang = state.lang === "en" ? "zh-Hant" : "en";
       saveState();
-      render();
-    });
+      renderAll();
+    };
 
-    document.getElementById("settingsToggleBtn").addEventListener("click", () => {
-      document.getElementById("settingsPanel").classList.toggle("hidden");
-    });
-
-    document.getElementById("themeSelect").addEventListener("change", (e) => {
+    document.getElementById("themeSelect").onchange = (e) => {
       state.theme = e.target.value;
       saveState();
-      render();
-    });
+      renderAll();
+    };
 
-    document.getElementById("currencyInput").addEventListener("input", (e) => {
+    document.getElementById("currencyInput").oninput = (e) => {
       state.currency = e.target.value.trim() || "$";
       saveState();
-      render();
-    });
+      renderAll();
+    };
 
-    document.getElementById("headerCat").addEventListener("click", () => {
-      showToast("(=^･ω･^=) 喵～");
-    });
+    // Easter Eggs
+    document.getElementById("homeCatIcon").onclick = () => showToast("(=^･ω･^=) Meow!");
+    document.getElementById("mascotImg").onclick = () => showToast("🐾 Keep tracking, treats incoming!");
+    document.getElementById("settingsCatImg").onclick = () => showToast("✨ Purr-fect customization!");
 
-    document.getElementById("mascotCat").addEventListener("click", () => {
-      showToast("🐾 好好記帳，罐罐滿滿！");
-    });
+    // Home Log Type Tabs
+    document.getElementById("logExpenseTab").onclick = () => {
+      logType = "expense";
+      renderAll();
+    };
+    document.getElementById("logIncomeTab").onclick = () => {
+      logType = "income";
+      renderAll();
+    };
 
-    document.getElementById("txForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const t = i18n[state.lang] || i18n["zh-Hant"];
-      const type = document.getElementById("txType").value;
-      const amount = parseFloat(document.getElementById("txAmount").value);
-      const category = document.getElementById("txCategory").value.trim();
-      const date = document.getElementById("txDate").value;
-      const note = document.getElementById("txNote").value.trim();
+    // Save Record
+    document.getElementById("saveRecordBtn").onclick = () => {
+      const t = i18n[state.lang] || i18n.en;
+      const amount = parseFloat(document.getElementById("logAmount").value);
+      const date = document.getElementById("logDate").value;
+      const note = document.getElementById("logNote").value.trim();
 
-      if (!amount || amount <= 0 || !category) return;
+      if (!amount || amount <= 0) return;
+
+      const cat = state.categories.find((c) => c.id === selectedLogCatId) || state.categories[0];
+      const pay = state.payments.find((p) => p.id === selectedLogPayId);
 
       state.transactions.unshift({
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        type,
+        id: `tx_${Date.now()}`,
+        type: logType,
         amount,
-        category,
         date,
-        note
+        note,
+        catName: cat ? cat.name : "Other",
+        catIcon: cat ? cat.icon : "🐾",
+        catColor: cat ? cat.color : "#f7c5b8",
+        payName: pay ? pay.name : ""
       });
 
       saveState();
-      render();
-      document.getElementById("txAmount").value = "";
-      document.getElementById("txNote").value = "";
-      showToast(t.saved);
-    });
+      renderAll();
+      document.getElementById("logAmount").value = "";
+      document.getElementById("logNote").value = "";
+      showToast(t.toastSaved);
+    };
 
-    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
-      const t = i18n[state.lang] || i18n["zh-Hant"];
+    // Settings Category Tabs & Add
+    document.getElementById("setExpenseTab").onclick = () => {
+      settingsCatType = "expense";
+      renderAll();
+    };
+    document.getElementById("setIncomeTab").onclick = () => {
+      settingsCatType = "income";
+      renderAll();
+    };
+
+    document.getElementById("addCategoryBtn").onclick = () => {
+      const name = document.getElementById("newCatName").value.trim();
+      if (!name) return;
+      state.categories.push({
+        id: `cat_${Date.now()}`,
+        type: settingsCatType,
+        name,
+        icon: newCatIcon,
+        color: newCatColor
+      });
+      document.getElementById("newCatName").value = "";
+      saveState();
+      renderAll();
+    };
+
+    // Add Payment Method
+    document.getElementById("addPayBtn").onclick = () => {
+      const name = document.getElementById("newPayName").value.trim();
+      if (!name) return;
+      const color = PASTEL_COLORS[state.payments.length % PASTEL_COLORS.length];
+      state.payments.push({
+        id: `pay_${Date.now()}`,
+        name,
+        icon: "💳",
+        color
+      });
+      document.getElementById("newPayName").value = "";
+      saveState();
+      renderAll();
+    };
+
+    // Firebase Auth & Firestore Sync
+    document.getElementById("googleLoginBtn").onclick = async () => {
+      const t = i18n[state.lang] || i18n.en;
       try {
         await signInWithPopup(auth, provider);
       } catch {
-        showToast(t.authError);
+        showToast(t.toastAuthErr);
       }
-    });
+    };
 
-    document.getElementById("googleSignOutBtn").addEventListener("click", async () => {
+    document.getElementById("googleLogoutBtn").onclick = async () => {
       await signOut(auth);
-    });
+    };
 
-    document.getElementById("uploadCloudBtn").addEventListener("click", async () => {
+    document.getElementById("cloudUploadBtn").onclick = async () => {
       if (!currentUser) return;
-      const t = i18n[state.lang] || i18n["zh-Hant"];
+      const t = i18n[state.lang] || i18n.en;
       const ref = doc(db, "users", currentUser.uid, "calicoTally", "backup");
       await setDoc(ref, {
-        theme: state.theme,
-        currency: state.currency,
-        lang: state.lang,
-        transactions: state.transactions,
+        ...state,
         updatedAt: new Date().toISOString()
       });
-      showToast(t.uploaded);
-    });
+      showToast(t.toastUploaded);
+    };
 
-    document.getElementById("downloadCloudBtn").addEventListener("click", async () => {
+    document.getElementById("cloudRestoreBtn").onclick = async () => {
       if (!currentUser) return;
-      const t = i18n[state.lang] || i18n["zh-Hant"];
+      const t = i18n[state.lang] || i18n.en;
       const ref = doc(db, "users", currentUser.uid, "calicoTally", "backup");
       const snap = await getDoc(ref);
       if (!snap.exists()) {
-        showToast(t.noCloudData);
+        showToast(t.toastNoBackup);
         return;
       }
       const data = snap.data();
       state = {
-        ...state,
+        lang: data.lang || state.lang,
         theme: data.theme || state.theme,
         currency: data.currency || state.currency,
-        lang: data.lang || state.lang,
+        categories: Array.isArray(data.categories) && data.categories.length ? data.categories : state.categories,
+        payments: Array.isArray(data.payments) && data.payments.length ? data.payments : state.payments,
         transactions: Array.isArray(data.transactions) ? data.transactions : []
       };
       saveState();
-      render();
-      showToast(t.downloaded);
-    });
+      renderAll();
+      showToast(t.toastRestored);
+    };
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
-      render();
+      renderAll();
     });
 
-    render();
+    renderAll();
   </script>
 </body>
 </html>
